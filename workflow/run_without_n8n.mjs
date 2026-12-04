@@ -9,7 +9,7 @@
 // verified before it is imported, and after any edit to it.
 //
 // It found two real defects on its first runs. The enforcement match missed two of nine
-// hospitals (a city suffix and an operator prefix), and Sutter serves its cms-hpt.txt as
+// hospitals (a city suffix and an operator prefix), and Hospital R's health system serves its cms-hpt.txt as
 // UTF-16 with a byte-order mark, which arrives decoded as "h t t p s" and matches
 // nothing. Neither would have been visible from reading the JSON.
 import fs from 'node:fs';

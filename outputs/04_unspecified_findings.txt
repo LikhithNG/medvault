@@ -1,7 +1,7 @@
 MedVault — what the checks found on 04_unspecified
 ======================================================================
 
-Hospital           Doylestown Hospital
+Hospital           Hospital U
 Lines read         3
 Billed total       $6,679.00
 Published total    $1,619.00
@@ -12,10 +12,10 @@ This gap is a question to ask, not money owed back and not a refund estimate.
 Checked against the hospital's own published prices
 ----------------------------------------------------------------------
   J3490    UNCLASSIFIED DRUG                            $4,200.00
-           verdict: NOT_POSTED — Doylestown Hospital publishes no price for code J3490, so this charge cannot be checked against its own price file
+           verdict: NOT_POSTED — Hospital U publishes no price for code J3490, so this charge cannot be checked against its own price file
 
   A9270    NON-COVERED ITEM                               $860.00
-           verdict: NOT_POSTED — Doylestown Hospital publishes no price for code A9270, so this charge cannot be checked against its own price file
+           verdict: NOT_POSTED — Hospital U publishes no price for code A9270, so this charge cannot be checked against its own price file
 
 Wrong on the bill's own face
 ----------------------------------------------------------------------

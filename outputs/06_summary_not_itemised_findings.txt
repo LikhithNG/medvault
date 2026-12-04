@@ -1,7 +1,7 @@
 MedVault — what the checks found on 06_summary_not_itemised
 ======================================================================
 
-Hospital           Doylestown Hospital
+Hospital           Hospital U
 Lines read         2
 Billed total       $9,600.00
 Published total    $0.00

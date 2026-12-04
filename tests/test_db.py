@@ -22,14 +22,14 @@ def test_a_stored_record_comes_back_whole():
 
     # Act
     rid = db.add_record(con, kind="imaging", title="Chest X-ray",
-                        service_date="2026-03-14", provider="Doylestown Hospital",
+                        service_date="2026-03-14", provider="Hospital U",
                         summary="Two views, reported clear.", file_name="xray.png",
                         file_mime="image/png", file_bytes=blob, read_by="gemini-3.6-flash")
     got = db.get_record(con, rid)
 
     # Assert — including the original file, which is the evidence half of the vault
     assert got["title"] == "Chest X-ray"
-    assert got["provider"] == "Doylestown Hospital"
+    assert got["provider"] == "Hospital U"
     assert got["file_bytes"] == blob, "the uploaded original must survive storage"
     assert got["read_by"] == "gemini-3.6-flash"
 

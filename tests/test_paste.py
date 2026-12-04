@@ -31,7 +31,7 @@ def test_the_statements_own_total_is_not_a_charge():
 
 
 def test_a_header_row_with_no_amount_is_not_a_charge():
-    for row in ("DOYLESTOWN HOSPITAL", "DATE CODE DESCRIPTION QTY AMOUNT",
+    for row in ("HOSPITAL U", "DATE CODE DESCRIPTION QTY AMOUNT",
                 "Patient Financial Services Account 88211904"):
         assert not paste.is_charge(paste.line(row))
 

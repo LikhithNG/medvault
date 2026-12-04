@@ -123,7 +123,7 @@ def test_the_hospital_check_uses_the_same_rule():
     table = checker.load_reference()
 
     def verdicts(items):
-        bill = checker.check_bill({"hospital_name": "Doylestown Hospital",
+        bill = checker.check_bill({"hospital_name": "Hospital U",
                                    "line_items": items}, table)
         return [l["verdict"] for l in bill["lines"]]
     assert "DUPLICATE" not in verdicts([_line("70450", date=f"2026-03-{d}", charged=1.0)
@@ -151,7 +151,7 @@ def test_a_credit_that_matches_no_charge_is_set_aside_not_priced():
 def test_a_line_with_no_code_is_not_code_none():
     """str(None) made every uncoded line the code "None" - one code, repeated."""
     import checker
-    bill = checker.check_bill({"hospital_name": "Doylestown Hospital",
+    bill = checker.check_bill({"hospital_name": "Hospital U",
                                "line_items": [{"code": None, "charged": 10.0},
                                               {"code": None, "charged": 10.0}]},
                               checker.load_reference())

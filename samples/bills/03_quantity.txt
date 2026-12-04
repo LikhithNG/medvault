@@ -1,4 +1,4 @@
-DOYLESTOWN HOSPITAL
+HOSPITAL U
 Patient Financial Services    Account 88211904
 *** SYNTHETIC SAMPLE - NOT A REAL STATEMENT ***
 (A visit-level code billed ten times over.)

@@ -12,7 +12,7 @@ made once into demo_accounts.txt (git-ignored, readable by you alone) and reused
 site and the local copy share them. Nothing here is a real person: the emails are on the
 reserved .test domain and the clinician's NPI is ten zeros with a licence of DEMO.
 
-The story, for the demo. Maya fell at home in March and was seen in Doylestown Hospital's
+The story, for the demo. Maya fell at home in March and was seen in Hospital U's
 emergency department: a head CT, a chest X-ray and blood tests, all filed. The bill that
 followed (samples/bills/01_overcharged) also charges a lumbar MRI that nothing in her
 records mentions. In October her GP saw her for an asthma flare and asked to see her again
@@ -41,7 +41,7 @@ CLINICIAN = {"email": "dr.nair@medvault-demo.test", "role": "clinician",
                             "license_state": "MA"}}
 
 GP = "Dr. Priya Nair, Back Bay Family Practice"
-ED = "Doylestown Hospital"
+ED = "Hospital U"
 
 PROFILE = {
     "full_name": "Maya Thompson", "date_of_birth": "1994-06-12", "blood_type": "O+",

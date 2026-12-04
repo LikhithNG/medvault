@@ -158,7 +158,7 @@ def test_an_overdue_follow_up_offers_the_number_on_the_card():
 
 def test_a_lab_reports_results_are_checked_before_filing_and_kept_after():
     import db
-    draft = {"kind": "lab", "service_date": "2026-03-14", "provider": "Doylestown Hospital",
+    draft = {"kind": "lab", "service_date": "2026-03-14", "provider": "Hospital U",
              "title": "Basic metabolic panel", "summary": "Blood chemistry results.",
              "medications": [],
              "lab_results": [{"name": "Sodium", "value": "140", "unit": "mmol/L",

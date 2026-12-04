@@ -1,7 +1,7 @@
-29 October 2026
+04 December 2026
 
 To the billing office,
-Doylestown Hospital
+Hospital U
 
 I am writing about the itemised statement below. I have compared it against the
 standard-charge file your hospital publishes under 45 CFR 180, and I have
@@ -16,14 +16,14 @@ Lines in question
 72148 — MRI LUMBAR WITHOUT
     Billed $9,374.04. Your published price for this code is $6,009.00.
     Difference: $3,365.04.
-    Source: your hospital gross charge for this code, published at
-    https://tupa-q-001.sitecorecontenthub.cloud/api/public/content/231352174_doylestown-hospital_standardcharges.csv (collected 2026-10-02).
+    Source: your hospital gross charge for this code, published in
+    Hospital U's standard-charges file — link withheld (collected 2026-10-02).
 
 70450 — CT HEAD/BRAIN W/O CONTRAST
     Billed $3,076.10. Your published price for this code is $1,619.00.
     Difference: $1,457.10.
-    Source: your hospital gross charge for this code, published at
-    https://tupa-q-001.sitecorecontenthub.cloud/api/public/content/231352174_doylestown-hospital_standardcharges.csv (collected 2026-10-02).
+    Source: your hospital gross charge for this code, published in
+    Hospital U's standard-charges file — link withheld (collected 2026-10-02).
 
 Please send me a written explanation of each line above, and a corrected
 statement if any of them is wrong. I am not disputing that I received care —

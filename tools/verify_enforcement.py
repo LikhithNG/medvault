@@ -15,10 +15,12 @@ the comparison can mean anything.
 
 What it found on its first run (2026-10-26) is the reason it is worth keeping: two
 hospitals recorded as 0 enforcement actions are not clean records, they are failed joins.
-"BAYLOR SCOTT & WHITE ALL SAINTS MEDICAL CENTER - FORT WORTH" is listed by CMS without the
-city suffix and has 2 actions; "Community Hospital of Stokes" is listed as "LIFEBRITE
-COMMUNITY HOSPITAL OF STOKES" and has 5. A zero that means "not found" and a zero that
+"Hospital S" is listed by CMS without its city suffix and has 2 actions; "Hospital T" is
+listed under its operator's name and has 5. A zero that means "not found" and a zero that
 means "nothing happened" are different claims, and this project's own caveats say so.
+
+Hospital names are withheld in this repository (Hospital R to Z), so a live re-run needs
+the original names, which the git history before this change still holds.
 """
 import collections
 import csv
