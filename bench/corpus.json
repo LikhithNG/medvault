@@ -2,21 +2,21 @@
  "generated_with": "tools/accuracy_test.py --bills 50 --seed 20261026",
  "labels": "by construction, not by hand - see the module docstring",
  "hospitals": [
-  "ALTA BATES SUMMIT MEDICAL CENTER ALTA BATES CAMPUS",
-  "BAYLOR SCOTT & WHITE ALL SAINTS MEDICAL CENTER - FORT WORTH",
-  "Community Hospital of Stokes",
-  "Doylestown Hospital",
-  "Inova Alexandria Hospital",
-  "Jefferson Abington Hospital",
-  "Leonard J. Chabert Medical Center",
-  "Scripps Green Hospital",
-  "Sharp Chula Vista Medical Center"
+  "Hospital R",
+  "Hospital S",
+  "Hospital T",
+  "Hospital U",
+  "Hospital V",
+  "Hospital W",
+  "Hospital X",
+  "Hospital Y",
+  "Hospital Z"
  ],
  "reference_collected": "2026-10-02",
  "bills": [
   {
    "id": "bench_000",
-   "hospital_name": "ALTA BATES SUMMIT MEDICAL CENTER ALTA BATES CAMPUS",
+   "hospital_name": "Hospital R",
    "line_items": [
     {
      "code": "12001",
@@ -72,7 +72,7 @@
   },
   {
    "id": "bench_001",
-   "hospital_name": "BAYLOR SCOTT & WHITE ALL SAINTS MEDICAL CENTER - FORT WORTH",
+   "hospital_name": "Hospital S",
    "line_items": [
     {
      "code": "83036",
@@ -148,7 +148,7 @@
   },
   {
    "id": "bench_002",
-   "hospital_name": "Community Hospital of Stokes",
+   "hospital_name": "Hospital T",
    "line_items": [
     {
      "code": "71046",
@@ -214,7 +214,7 @@
   },
   {
    "id": "bench_003",
-   "hospital_name": "Doylestown Hospital",
+   "hospital_name": "Hospital U",
    "line_items": [
     {
      "code": "76700",
@@ -290,7 +290,7 @@
   },
   {
    "id": "bench_004",
-   "hospital_name": "Inova Alexandria Hospital",
+   "hospital_name": "Hospital V",
    "line_items": [
     {
      "code": "99285",
@@ -346,7 +346,7 @@
   },
   {
    "id": "bench_005",
-   "hospital_name": "Jefferson Abington Hospital",
+   "hospital_name": "Hospital W",
    "line_items": [
     {
      "code": "J1200",
@@ -412,7 +412,7 @@
   },
   {
    "id": "bench_006",
-   "hospital_name": "Leonard J. Chabert Medical Center",
+   "hospital_name": "Hospital X",
    "line_items": [
     {
      "code": "80048",
@@ -478,7 +478,7 @@
   },
   {
    "id": "bench_007",
-   "hospital_name": "Scripps Green Hospital",
+   "hospital_name": "Hospital Y",
    "line_items": [
     {
      "code": "72148",
@@ -544,7 +544,7 @@
   },
   {
    "id": "bench_008",
-   "hospital_name": "Sharp Chula Vista Medical Center",
+   "hospital_name": "Hospital Z",
    "line_items": [
     {
      "code": "70486",
@@ -610,7 +610,7 @@
   },
   {
    "id": "bench_009",
-   "hospital_name": "ALTA BATES SUMMIT MEDICAL CENTER ALTA BATES CAMPUS",
+   "hospital_name": "Hospital R",
    "line_items": [
     {
      "code": "99281",
@@ -686,7 +686,7 @@
   },
   {
    "id": "bench_010",
-   "hospital_name": "BAYLOR SCOTT & WHITE ALL SAINTS MEDICAL CENTER - FORT WORTH",
+   "hospital_name": "Hospital S",
    "line_items": [
     {
      "code": "20610",
@@ -742,7 +742,7 @@
   },
   {
    "id": "bench_011",
-   "hospital_name": "Community Hospital of Stokes",
+   "hospital_name": "Hospital T",
    "line_items": [
     {
      "code": "72148",
@@ -808,7 +808,7 @@
   },
   {
    "id": "bench_012",
-   "hospital_name": "Doylestown Hospital",
+   "hospital_name": "Hospital U",
    "line_items": [
     {
      "code": "99281",
@@ -884,7 +884,7 @@
   },
   {
    "id": "bench_013",
-   "hospital_name": "Inova Alexandria Hospital",
+   "hospital_name": "Hospital V",
    "line_items": [
     {
      "code": "99284",
@@ -940,7 +940,7 @@
   },
   {
    "id": "bench_014",
-   "hospital_name": "Jefferson Abington Hospital",
+   "hospital_name": "Hospital W",
    "line_items": [
     {
      "code": "70486",
@@ -1016,7 +1016,7 @@
   },
   {
    "id": "bench_015",
-   "hospital_name": "Leonard J. Chabert Medical Center",
+   "hospital_name": "Hospital X",
    "line_items": [
     {
      "code": "J2405",
@@ -1082,7 +1082,7 @@
   },
   {
    "id": "bench_016",
-   "hospital_name": "Scripps Green Hospital",
+   "hospital_name": "Hospital Y",
    "line_items": [
     {
      "code": "99283",
@@ -1138,7 +1138,7 @@
   },
   {
    "id": "bench_017",
-   "hospital_name": "Sharp Chula Vista Medical Center",
+   "hospital_name": "Hospital Z",
    "line_items": [
     {
      "code": "96374",
@@ -1214,7 +1214,7 @@
   },
   {
    "id": "bench_018",
-   "hospital_name": "ALTA BATES SUMMIT MEDICAL CENTER ALTA BATES CAMPUS",
+   "hospital_name": "Hospital R",
    "line_items": [
     {
      "code": "G0379",
@@ -1280,7 +1280,7 @@
   },
   {
    "id": "bench_019",
-   "hospital_name": "BAYLOR SCOTT & WHITE ALL SAINTS MEDICAL CENTER - FORT WORTH",
+   "hospital_name": "Hospital S",
    "line_items": [
     {
      "code": "71046",
@@ -1346,7 +1346,7 @@
   },
   {
    "id": "bench_020",
-   "hospital_name": "Community Hospital of Stokes",
+   "hospital_name": "Hospital T",
    "line_items": [
     {
      "code": "72148",
@@ -1412,7 +1412,7 @@
   },
   {
    "id": "bench_021",
-   "hospital_name": "Doylestown Hospital",
+   "hospital_name": "Hospital U",
    "line_items": [
     {
      "code": "96374",
@@ -1478,7 +1478,7 @@
   },
   {
    "id": "bench_022",
-   "hospital_name": "Inova Alexandria Hospital",
+   "hospital_name": "Hospital V",
    "line_items": [
     {
      "code": "80048",
@@ -1554,7 +1554,7 @@
   },
   {
    "id": "bench_023",
-   "hospital_name": "Jefferson Abington Hospital",
+   "hospital_name": "Hospital W",
    "line_items": [
     {
      "code": "93010",
@@ -1620,7 +1620,7 @@
   },
   {
    "id": "bench_024",
-   "hospital_name": "Leonard J. Chabert Medical Center",
+   "hospital_name": "Hospital X",
    "line_items": [
     {
      "code": "85025",
@@ -1696,7 +1696,7 @@
   },
   {
    "id": "bench_025",
-   "hospital_name": "Scripps Green Hospital",
+   "hospital_name": "Hospital Y",
    "line_items": [
     {
      "code": "96365",
@@ -1762,7 +1762,7 @@
   },
   {
    "id": "bench_026",
-   "hospital_name": "Sharp Chula Vista Medical Center",
+   "hospital_name": "Hospital Z",
    "line_items": [
     {
      "code": "71046",
@@ -1828,7 +1828,7 @@
   },
   {
    "id": "bench_027",
-   "hospital_name": "ALTA BATES SUMMIT MEDICAL CENTER ALTA BATES CAMPUS",
+   "hospital_name": "Hospital R",
    "line_items": [
     {
      "code": "85025",
@@ -1884,7 +1884,7 @@
   },
   {
    "id": "bench_028",
-   "hospital_name": "BAYLOR SCOTT & WHITE ALL SAINTS MEDICAL CENTER - FORT WORTH",
+   "hospital_name": "Hospital S",
    "line_items": [
     {
      "code": "84443",
@@ -1940,7 +1940,7 @@
   },
   {
    "id": "bench_029",
-   "hospital_name": "Community Hospital of Stokes",
+   "hospital_name": "Hospital T",
    "line_items": [
     {
      "code": "96374",
@@ -2006,7 +2006,7 @@
   },
   {
    "id": "bench_030",
-   "hospital_name": "Doylestown Hospital",
+   "hospital_name": "Hospital U",
    "line_items": [
     {
      "code": "J7030",
@@ -2062,7 +2062,7 @@
   },
   {
    "id": "bench_031",
-   "hospital_name": "Inova Alexandria Hospital",
+   "hospital_name": "Hospital V",
    "line_items": [
     {
      "code": "J7030",
@@ -2118,7 +2118,7 @@
   },
   {
    "id": "bench_032",
-   "hospital_name": "Jefferson Abington Hospital",
+   "hospital_name": "Hospital W",
    "line_items": [
     {
      "code": "71046",
@@ -2174,7 +2174,7 @@
   },
   {
    "id": "bench_033",
-   "hospital_name": "Leonard J. Chabert Medical Center",
+   "hospital_name": "Hospital X",
    "line_items": [
     {
      "code": "96374",
@@ -2230,7 +2230,7 @@
   },
   {
    "id": "bench_034",
-   "hospital_name": "Scripps Green Hospital",
+   "hospital_name": "Hospital Y",
    "line_items": [
     {
      "code": "71046",
@@ -2286,7 +2286,7 @@
   },
   {
    "id": "bench_035",
-   "hospital_name": "Sharp Chula Vista Medical Center",
+   "hospital_name": "Hospital Z",
    "line_items": [
     {
      "code": "99285",
@@ -2342,7 +2342,7 @@
   },
   {
    "id": "bench_036",
-   "hospital_name": "ALTA BATES SUMMIT MEDICAL CENTER ALTA BATES CAMPUS",
+   "hospital_name": "Hospital R",
    "line_items": [
     {
      "code": "72148",
@@ -2418,7 +2418,7 @@
   },
   {
    "id": "bench_037",
-   "hospital_name": "BAYLOR SCOTT & WHITE ALL SAINTS MEDICAL CENTER - FORT WORTH",
+   "hospital_name": "Hospital S",
    "line_items": [
     {
      "code": "74177",
@@ -2484,7 +2484,7 @@
   },
   {
    "id": "bench_038",
-   "hospital_name": "Community Hospital of Stokes",
+   "hospital_name": "Hospital T",
    "line_items": [
     {
      "code": "74177",
@@ -2540,7 +2540,7 @@
   },
   {
    "id": "bench_039",
-   "hospital_name": "Doylestown Hospital",
+   "hospital_name": "Hospital U",
    "line_items": [
     {
      "code": "83036",
@@ -2596,7 +2596,7 @@
   },
   {
    "id": "bench_040",
-   "hospital_name": "Inova Alexandria Hospital",
+   "hospital_name": "Hospital V",
    "line_items": [
     {
      "code": "72148",
@@ -2672,7 +2672,7 @@
   },
   {
    "id": "bench_041",
-   "hospital_name": "Jefferson Abington Hospital",
+   "hospital_name": "Hospital W",
    "line_items": [
     {
      "code": "J2405",
@@ -2748,7 +2748,7 @@
   },
   {
    "id": "bench_042",
-   "hospital_name": "Leonard J. Chabert Medical Center",
+   "hospital_name": "Hospital X",
    "line_items": [
     {
      "code": "96365",
@@ -2804,7 +2804,7 @@
   },
   {
    "id": "bench_043",
-   "hospital_name": "Scripps Green Hospital",
+   "hospital_name": "Hospital Y",
    "line_items": [
     {
      "code": "72148",
@@ -2870,7 +2870,7 @@
   },
   {
    "id": "bench_044",
-   "hospital_name": "Sharp Chula Vista Medical Center",
+   "hospital_name": "Hospital Z",
    "line_items": [
     {
      "code": "96374",
@@ -2946,7 +2946,7 @@
   },
   {
    "id": "bench_045",
-   "hospital_name": "ALTA BATES SUMMIT MEDICAL CENTER ALTA BATES CAMPUS",
+   "hospital_name": "Hospital R",
    "line_items": [
     {
      "code": "99283",
@@ -3002,7 +3002,7 @@
   },
   {
    "id": "bench_046",
-   "hospital_name": "BAYLOR SCOTT & WHITE ALL SAINTS MEDICAL CENTER - FORT WORTH",
+   "hospital_name": "Hospital S",
    "line_items": [
     {
      "code": "81001",
@@ -3068,7 +3068,7 @@
   },
   {
    "id": "bench_047",
-   "hospital_name": "Community Hospital of Stokes",
+   "hospital_name": "Hospital T",
    "line_items": [
     {
      "code": "J7030",
@@ -3134,7 +3134,7 @@
   },
   {
    "id": "bench_048",
-   "hospital_name": "Doylestown Hospital",
+   "hospital_name": "Hospital U",
    "line_items": [
     {
      "code": "70486",
@@ -3210,7 +3210,7 @@
   },
   {
    "id": "bench_049",
-   "hospital_name": "Inova Alexandria Hospital",
+   "hospital_name": "Hospital V",
    "line_items": [
     {
      "code": "96374",

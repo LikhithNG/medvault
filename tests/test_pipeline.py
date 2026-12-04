@@ -51,7 +51,7 @@ def test_without_a_hospital_it_prices_against_medicare_and_writes_no_letter():
 
 
 def test_a_flagged_bill_is_handed_to_the_advocate():
-    out, events = _run("Doylestown Hospital")
+    out, events = _run("Hospital U")
     assert out["flagged"] >= 1 and out["letter"]
     assert [(e["agent"], e["state"]) for e in events] == [
         ("Checker", "work"), ("Checker", "done"), ("Advocate", "work"), ("Advocate", "done")]
@@ -61,7 +61,7 @@ def test_a_flagged_bill_is_handed_to_the_advocate():
 
 def test_each_agent_run_is_traced():
     con = db.connect(str(pathlib.Path(tempfile.mkdtemp()) / "t.db"))
-    _run("Doylestown Hospital", trace=con)
+    _run("Hospital U", trace=con)
     agents_seen = [r["agent"] for r in con.execute("SELECT agent FROM agent_runs ORDER BY id")]
     assert agents_seen == ["Checker", "Advocate"]
 
@@ -84,7 +84,7 @@ def test_without_a_hospital_a_repeated_code_is_still_found():
 def test_with_a_hospital_a_repeat_is_reported_once_not_twice():
     """The hospital section reports it, with the price beside it; the bill's-own-face
     section does not say it again."""
-    out = _check(TWICE, "Doylestown Hospital")
+    out = _check(TWICE, "Hospital U")
     assert sum(l["verdict"] == "DUPLICATE" for l in out["priced"]["lines"]) == 1
     assert not [f for f in out["face"] if f["rule"] == "duplicate"]
 
@@ -92,7 +92,7 @@ def test_with_a_hospital_a_repeat_is_reported_once_not_twice():
 def test_the_checker_is_told_each_lines_date():
     out = _check("2026-03-14  70450  CT HEAD/BRAIN W/O CONTRAST  1  3,076.10\n"
                  "2026-03-15  70450  CT HEAD/BRAIN W/O CONTRAST  1  3,076.10",
-                 "Doylestown Hospital")
+                 "Hospital U")
     assert "DUPLICATE" not in [l["verdict"] for l in out["priced"]["lines"]]
 
 
@@ -100,7 +100,7 @@ def test_the_checker_is_told_each_lines_date():
 def test_a_charge_reversed_in_full_is_not_flagged_or_written_about():
     """154 then -154 for the same code was a duplicate and a letter."""
     out = _check("2026-03-14  70450  CT HEAD/BRAIN W/O CONTRAST  1  3,076.10\n"
-                 "2026-03-14  70450  CT HEAD REVERSAL  1  -3,076.10", "Doylestown Hospital")
+                 "2026-03-14  70450  CT HEAD REVERSAL  1  -3,076.10", "Hospital U")
     assert out["charges"] == [] and len(out["credits"]) == 2
     assert not out["letter"] and not [f for f in out["face"] if f["rule"] == "duplicate"]
 

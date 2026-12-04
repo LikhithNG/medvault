@@ -12,7 +12,7 @@ import csv, pathlib, random, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "samples" / "bills"
-HOSPITAL = "Doylestown Hospital"
+HOSPITAL = "Hospital U"
 
 
 def posted():
@@ -132,7 +132,7 @@ def main():
         "# Sample bills\n\nSynthetic statements built from the real published prices in\n"
         "`data/a3_reference_table.csv`, with problems planted deliberately so each check has\n"
         "something to find. Every file is marked SYNTHETIC on its face.\n\n"
-        "All are for **Doylestown Hospital** - pick that in the Bill tab, or the price\n"
+        "All are for **Hospital U** - pick that in the Bill tab, or the price\n"
         "comparison has nothing to compare against.\n\n"
         "| File | What it is for | Total |\n|---|---|---|\n"
         + "\n".join(f"| `{n}` | {note} | ${t:,.2f} |" for n, note, t, _ in built)

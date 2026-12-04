@@ -1,7 +1,7 @@
 MedVault — what the checks found on 07_clean
 ======================================================================
 
-Hospital           Doylestown Hospital
+Hospital           Hospital U
 Lines read         4
 Billed total       $3,532.00
 Published total    $3,532.00

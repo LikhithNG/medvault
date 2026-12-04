@@ -1,7 +1,7 @@
 MedVault — what the checks found on 03_quantity
 ======================================================================
 
-Hospital           Doylestown Hospital
+Hospital           Hospital U
 Lines read         3
 Billed total       $16,590.00
 Published total    $16,590.00
@@ -14,7 +14,7 @@ Checked against the hospital's own published prices
   99282    E/R VISIT LEVEL II                          $16,050.00
            verdict: QUANTITY_SUSPECT — billed 10 times; 99282 is normally billed once per visit
            receipt: hospital gross charge, collected 2026-10-02
-                    https://tupa-q-001.sitecorecontenthub.cloud/api/public/content/231352174_doylestown-hospital_standardcharges.csv
+                    Hospital U's standard-charges file — link withheld
 
 Wrong on the bill's own face
 ----------------------------------------------------------------------

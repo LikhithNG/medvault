@@ -106,7 +106,7 @@
       "model": "gemini-flash-lite-latest",
       "seconds": 5.95,
       "guarded": false,
-      "answer": "Your emergency department discharge note from Doylestown Hospital on September 19, 2026, states that you were seen for a wheeze and advised to follow up with your GP in two weeks.",
+      "answer": "Your emergency department discharge note from Hospital U on September 19, 2026, states that you were seen for a wheeze and advised to follow up with your GP in two weeks.",
       "error": null
     },
     {
@@ -117,7 +117,7 @@
       "model": "gemini-flash-lite-latest",
       "seconds": 1.47,
       "guarded": false,
-      "answer": "Your emergency department discharge record from Doylestown Hospital states that you should follow up with your GP in 2 weeks.",
+      "answer": "Your emergency department discharge record from Hospital U states that you should follow up with your GP in 2 weeks.",
       "error": null
     }
   ]

@@ -189,8 +189,8 @@ both are failed joins rather than clean records.**
 
 | The table says | CMS lists it as | Actual entries |
 |---|---|---|
-| `BAYLOR SCOTT & WHITE ALL SAINTS MEDICAL CENTER - FORT WORTH` → 0 | `BAYLOR SCOTT & WHITE ALL SAINTS MEDICAL CENTER` | **2** |
-| `Community Hospital of Stokes` → 0 | `LIFEBRITE COMMUNITY HOSPITAL OF STOKES` | **5** |
+| `Hospital S` → 0 | `HOSPITAL S, without its city` | **2** |
+| `Hospital T` → 0 | `HOSPITAL T, under its operator's name` | **5** |
 
 A city suffix and an operator prefix each broke a name-and-state match, and the miss was
 written down as a count. The data is left as it was collected rather than hand-patched —

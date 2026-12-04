@@ -1,7 +1,7 @@
 MedVault — what the checks found on 05_ambulance
 ======================================================================
 
-Hospital           Doylestown Hospital
+Hospital           Hospital U
 Lines read         3
 Billed total       $5,756.00
 Published total    $3,224.00
@@ -12,12 +12,12 @@ This gap is a question to ask, not money owed back and not a refund estimate.
 Checked against the hospital's own published prices
 ----------------------------------------------------------------------
   A0427    ALS AMBULANCE EMERGENCY                      $1,890.00
-           verdict: NOT_POSTED — Doylestown Hospital publishes no price for code A0427, so this charge cannot be checked against its own price file
+           verdict: NOT_POSTED — Hospital U publishes no price for code A0427, so this charge cannot be checked against its own price file
 
   99285    E/R VISIT LEVEL V                            $2,247.00
            verdict: ABOVE_POSTED — charged $2,247.00 against a posted price of $1,605.00 for 1 unit(s) - $642.00 over
            receipt: hospital gross charge, collected 2026-10-02
-                    https://tupa-q-001.sitecorecontenthub.cloud/api/public/content/231352174_doylestown-hospital_standardcharges.csv
+                    Hospital U's standard-charges file — link withheld
 
 Wrong on the bill's own face
 ----------------------------------------------------------------------

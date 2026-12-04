@@ -90,7 +90,7 @@ def letter(reviewed, patient_name=None, rights_findings=None, account=None,
         if l.get("page"):
             out.append(f"    On page {l['page']} of the statement.")
         if l.get("source_url"):
-            out.append(f"    Source: your {l['basis']} for this code, published at")
+            out.append(f"    Source: your {l['basis']} for this code, published in")
             out.append(f"    {l['source_url']} (collected {l['collected_date']}).")
         out.append("")
 

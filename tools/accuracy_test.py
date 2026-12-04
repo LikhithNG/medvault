@@ -14,7 +14,7 @@ WHERE THE LABELS COME FROM, because this is the part that decides whether the re
 means anything.
 
 They are not hand-labelled. They are labelled BY CONSTRUCTION: a line is built as "this
-code, at 3.4x the price Doylestown publishes for it, 1 unit", so what that line is, is a
+code, at 3.4x the price Hospital U publishes for it, 1 unit", so what that line is, is a
 fact about how it was made rather than a judgement somebody recorded. That is stronger
 than hand-labelling for the thing being measured here, and weaker in a way that has to be
 said out loud:
@@ -75,8 +75,8 @@ def wilson(hits, total, z=1.96):
 def by_hospital(table):
     """Every hospital's own price list, keyed by the name as the table spells it.
 
-    The corpus spans all nine on purpose. A first version used Doylestown alone, and
-    Doylestown is one of only two hospitals here whose gross charge and cash price are
+    The corpus spans all nine on purpose. A first version used Hospital U alone, and
+    Hospital U is one of only two hospitals here whose gross charge and cash price are
     identical on every row - so a mutation that compared against the wrong basis was
     invisible, and the benchmark reported 100% while silently unable to detect it. Seven
     of the nine differ.
@@ -272,7 +272,7 @@ def _mutations():
 
     def wrong_hospital(item, hospital, table, seen):
         """Every bill priced against one hospital's file regardless of who sent it."""
-        return original(item, "Doylestown Hospital", table, seen)
+        return original(item, "Hospital U", table, seen)
 
     return original, {"units": units_ignored, "basis": wrong_basis,
                       "hospital": wrong_hospital}

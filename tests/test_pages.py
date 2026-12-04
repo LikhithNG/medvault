@@ -128,7 +128,7 @@ def test_the_letter_names_the_page_of_each_disputed_line():
         [PAGE_1, PAGE_2])
     ctx = rights.context(coverage=rights.UNKNOWN, emergency=None, nonprofit_hospital=None,
                          in_network_facility=None, gfe_amount=None)
-    out = pipeline.check_lines(lines, hospital="Doylestown Hospital", ctx=ctx, records=[],
+    out = pipeline.check_lines(lines, hospital="Hospital U", ctx=ctx, records=[],
                                patient_name="Test Patient",
                                price_table=checker.load_reference())
     pages = {l["code"]: l.get("page") for l in out["priced"]["lines"]}

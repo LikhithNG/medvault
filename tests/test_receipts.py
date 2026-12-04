@@ -15,7 +15,7 @@ import checker    # noqa: E402
 import dispute    # noqa: E402
 import receipts   # noqa: E402
 
-HOSPITAL = "Doylestown Hospital"
+HOSPITAL = "Hospital U"
 
 
 def reviewed(items):
@@ -31,7 +31,8 @@ def test_a_priced_flag_carries_all_four_receipt_fields():
     assert receipts.missing_fields(line) == ()
     assert line["basis"] == "hospital gross charge"
     assert line["collected_date"] == "2026-10-02"
-    assert line["source_url"].startswith("http")
+    # Hospital names and links are withheld in this repo, so the source is named, not linked.
+    assert line["source_url"] == "Hospital U's standard-charges file — link withheld"
 
 
 def test_the_basis_says_which_of_three_published_numbers_was_used():
@@ -94,7 +95,7 @@ def test_the_letter_cites_the_file_and_the_date_for_every_line_it_quotes():
 
     assert "hospital gross charge" in text
     assert "2026-10-02" in text
-    assert "standardcharges" in text
+    assert "standard-charges file" in text
 
 
 def test_a_line_without_a_receipt_is_withheld_out_loud_not_dropped():
@@ -115,7 +116,7 @@ def test_an_unmatched_hospital_is_not_reported_as_having_no_actions():
     a city suffix and an operator prefix each broke a join, and the miss was written
     down as a count. tools/verify_enforcement.py found them against the live CMS file."""
     line = checker.check_bill(
-        {"hospital_name": "Community Hospital of Stokes",
+        {"hospital_name": "Hospital T",
          "line_items": [{"code": "36415", "units": 1, "charged": 90.0}]},
         checker.load_reference())["lines"][0]
 

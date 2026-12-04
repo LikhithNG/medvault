@@ -1,7 +1,7 @@
 MedVault — what the checks found on 01_overcharged
 ======================================================================
 
-Hospital           Doylestown Hospital
+Hospital           Hospital U
 Lines read         4
 Billed total       $12,990.14
 Published total    $8,168.00
@@ -14,12 +14,12 @@ Checked against the hospital's own published prices
   70450    CT HEAD/BRAIN W/O CONTRAST                   $3,076.10
            verdict: ABOVE_POSTED — charged $3,076.10 against a posted price of $1,619.00 for 1 unit(s) - $1,457.10 over
            receipt: hospital gross charge, collected 2026-10-02
-                    https://tupa-q-001.sitecorecontenthub.cloud/api/public/content/231352174_doylestown-hospital_standardcharges.csv
+                    Hospital U's standard-charges file — link withheld
 
   72148    MRI LUMBAR WITHOUT                           $9,374.04
            verdict: ABOVE_POSTED — charged $9,374.04 against a posted price of $6,009.00 for 1 unit(s) - $3,365.04 over
            receipt: hospital gross charge, collected 2026-10-02
-                    https://tupa-q-001.sitecorecontenthub.cloud/api/public/content/231352174_doylestown-hospital_standardcharges.csv
+                    Hospital U's standard-charges file — link withheld
 
 Wrong on the bill's own face
 ----------------------------------------------------------------------

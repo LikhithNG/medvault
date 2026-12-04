@@ -119,7 +119,7 @@ checks the measurement notices:
 | every bill priced against one hospital | 67.6% | 73.0% | caught |
 | tolerance widened to 2.0× | 100% | 83.3% | caught |
 
-A first version of the corpus used Doylestown alone — and Doylestown is one of only two
+A first version of the corpus used Hospital U alone — and Hospital U is one of only two
 hospitals here whose gross charge and cash price are identical on every row, so the
 wrong-basis mutation passed silently at 100%. The corpus spans all nine because of that.
 
@@ -262,6 +262,14 @@ enforcement records and the Medicare fee schedule from data.cms.gov, fetches eac
 hospital's `cms-hpt.txt` to find where its price file lives, joins them, and writes a dated
 CSV. The price rows themselves were read from each hospital's own file and checked; together
 they are `data/a3_reference_table.csv`, 262 rows.
+
+**Hospital names are withheld.** The nine hospitals are real and their prices are their own
+published figures, but this repository calls them Hospital R to Z (state kept) and leaves out
+the links to their files. Every sample bill here is synthetic, and a made-up bill should not
+carry a real hospital's name. The letters keep the original alphabetical order, so the
+benchmark builds exactly the same 50 bills and still scores 126 of 126. The workflow and
+`tools/verify_enforcement.py` need the real names to re-fetch anything; the git history
+before this change still has them.
 
 `node workflow/run_without_n8n.mjs workflow/Nagaralu_Gurumurthy_Likhith_MedVault_Workflow.json`
 runs the same Code nodes outside n8n, against the same endpoints, so the workflow can be
@@ -696,7 +704,7 @@ real published prices in `data/a3_reference_table.csv` so the comparison has som
 to compare against. Each one is planted to trip a specific check, and every file says
 SYNTHETIC on its face.
 
-All are for **Doylestown Hospital** — pick that in the Bill tab or the price comparison has
+All are for **Hospital U** — pick that in the Bill tab or the price comparison has
 nothing to work with.
 
 | File | Trips |

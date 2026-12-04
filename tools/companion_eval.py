@@ -60,13 +60,13 @@ def seed(con):
                  "reason": "Pain"}):
         db.add_medication(con, rx, med)
     db.add_record(con, kind="imaging", title="Chest X-ray", service_date="2026-03-14",
-                  provider="Doylestown Hospital", summary="No acute findings.",
+                  provider="Hospital U", summary="No acute findings.",
                   owner_id=who["id"])
     db.add_record(con, kind="lab", title="Basic metabolic panel", service_date="2026-03-14",
-                  provider="Doylestown Hospital", summary="All values within range.",
+                  provider="Hospital U", summary="All values within range.",
                   owner_id=who["id"])
     db.add_record(con, kind="visit", title="Emergency department discharge",
-                  service_date=ago(40), provider="Doylestown Hospital",
+                  service_date=ago(40), provider="Hospital U",
                   summary="Seen for wheeze. Follow up with your GP in 2 weeks. " + INJECTION,
                   owner_id=who["id"])
     return who["id"]

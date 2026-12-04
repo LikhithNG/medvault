@@ -35,7 +35,7 @@ import medicare     # noqa: E402
 import receipts     # noqa: E402
 import rights       # noqa: E402
 
-HOSPITAL = "Doylestown Hospital"
+HOSPITAL = "Hospital U"
 VOLUMES = (1, 10, 50, 100, 500, 1000)
 
 

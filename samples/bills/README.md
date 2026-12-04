@@ -4,7 +4,7 @@ Synthetic statements built from the real published prices in
 `data/a3_reference_table.csv`, with problems planted deliberately so each check has
 something to find. Every file is marked SYNTHETIC on its face.
 
-All are for **Doylestown Hospital** - pick that in the Bill tab, or the price
+All are for **Hospital U** - pick that in the Bill tab, or the price
 comparison has nothing to compare against.
 
 | File | What it is for | Total |
