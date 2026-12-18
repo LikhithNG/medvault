@@ -147,6 +147,24 @@ AGENTS = AGENTS + (
         "egress": (),
         "traced": False,
     },
+    {
+        "name": "Guardian",
+        "madison": "Performance",
+        "module": "guardian",
+        "entry": "report",
+        "also": ("headline", "message"),
+        "does": "Write the week a patient's own dose log and records describe - doses marked, "
+                "supplies running low, follow-ups outstanding, results flagged, papers filed - "
+                "for the family member on their emergency card.",
+        "does_not": ("judge anybody's health", "call an unmarked dose a missed one",
+                     "send anything on the patient's behalf"),
+        "input": "one patient's dose log, medicines, records + their emergency contact",
+        "output": "a weekly report · a message the patient sends their family",
+        "generative": False,
+        "budget_s": 1,
+        "egress": (),
+        "traced": False,
+    },
 )
 
 # What each field above is for, now that the registry is read at run time and not only

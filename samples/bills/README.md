@@ -16,5 +16,6 @@ comparison has nothing to compare against.
 | `05_ambulance` | Includes a ground ambulance line - the federal carve-out. | $5,756.00 |
 | `06_summary_not_itemised` | A summary with no billing codes - should be rejected. | $9,600.00 |
 | `07_clean` | Every line exactly at the published price - nothing should flag. | $3,532.00 |
+| `08_frank_er` | Frank Russo's ER bill for the final demo: the visit billed twice, and a lumbar MRI none of his records mention (written by hand, not by the script below). | $14,772.04 |
 
 Rebuild with `python3 tools/make_sample_bills.py`.

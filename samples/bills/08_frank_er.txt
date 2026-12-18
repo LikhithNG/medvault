@@ -1,0 +1,15 @@
+HOSPITAL U
+Patient Financial Services    Account 88213377
+Patient: FRANK RUSSO
+*** SYNTHETIC SAMPLE - NOT A REAL STATEMENT ***
+(The ER visit billed twice, and an MRI no record mentions.)
+
+DATE        CODE    DESCRIPTION                      QTY       AMOUNT
+2026-03-14  99284   E/R VISIT LEVEL IV                 1     1,605.00
+2026-03-14  99284   E/R VISIT LEVEL IV                 1     1,605.00
+2026-03-14  70450   CT HEAD/BRAIN W/O CONTRAST         1     1,619.00
+2026-03-14  72148   MRI LUMBAR WITHOUT                 1     9,374.04
+2026-03-14  80053   COMPREHENSIVE METABOLIC PANEL      1       415.00
+2026-03-14  85025   COMPLETE BLOOD COUNT/DIFF          1       154.00
+
+                                                TOTAL DUE    14,772.04

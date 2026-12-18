@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""How the six agents look, and how they move.
+"""How the seven agents look, and how they move.
 
 Each agent has a small mark, and the mark's motion is its job: the Reader's scan line
 moves down a page, the Checker draws a tick, the Advocate's letter lifts, the Companion's
@@ -55,6 +55,8 @@ GLYPH = {
     "Liaison": ('<circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="12" r="2.6"/>'
                 '<line x1="8.6" y1="12" x2="15.4" y2="12" stroke-dasharray="1.6 1.8"/>'
                 '<circle class="fill ag-m ag-pulse" cx="9" cy="12" r="1.3"/>'),
+    "Guardian": ('<circle cx="9" cy="8" r="3"/><path d="M3.8 19c.6-3.2 2.7-5 5.2-5s4.6 1.8 5.2 5"/>'
+                 '<path class="ag-m ag-pulse" d="M16 9.5h4.5M16 13h4.5M16 16.5h3"/>'),
 }
 
 # What each one does, in a sentence somebody holding a bill would understand. The longer,
@@ -66,6 +68,7 @@ SHORT = {
     "Companion": "Answers questions about your own records.",
     "Scheduler": "Turns prescriptions into reminders your phone rings.",
     "Liaison": "Shows your doctor what your records say is outstanding.",
+    "Guardian": "Writes your family this week's doses, supplies and results.",
 }
 
 # The states a step in a relay can be in. "fail" is its own state rather than "skip",
@@ -375,7 +378,7 @@ def relay(steps, now=""):
 
 
 def roster():
-    """All six, for the landing page. Each shows its job once, in turn, then rests;
+    """All seven, for the landing page. Each shows its job once, in turn, then rests;
     hovering a card shows it again."""
     cards = []
     for i, agent in enumerate(agents.AGENTS):

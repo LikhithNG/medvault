@@ -96,8 +96,12 @@ def test_the_stock_form_saves_what_was_typed():
     with offline_vault() as (con, alice, _):
         med = _medicine(con, alice)
         at = _app(alice)
-        at.number_input(key=f"left{med}").set_value(28.0).run()
-        _click(at, "Save stock")
+        # A form sends its fields with the submit, as a browser does: typing and pressing
+        # "Save stock" is one run. Two runs drop the typed value before the submit.
+        at.number_input(key=f"left{med}").set_value(28.0)
+        next(b for b in at.button if b.label == "Save stock").click()
+        at.run()
+        assert not at.exception, [e.value for e in at.exception]
         assert _stock(con, alice) == 28
 
 

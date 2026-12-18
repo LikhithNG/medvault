@@ -108,6 +108,7 @@ pwa.install()                  # home-screen icon and standalone launch on a pho
 from screen_ask import screen_ask                                            # noqa: E402
 from screen_bill import screen_check                                         # noqa: E402
 from screen_card import care_team_panel, screen_card, sign_out, vault_transfer  # noqa: E402
+from screen_guardian import guardian_panel  # noqa: E402
 from screen_medicines import screen_medicines                                # noqa: E402
 from screen_records import screen_add, screen_records                        # noqa: E402
 from screen_review import screen_review                                      # noqa: E402
@@ -161,6 +162,7 @@ else:
     tabs = st.tabs(["Card", "Add", "Records", "Medicines", "Bill", "Ask"])
     with tabs[0]:
         screen_card()
+        guardian_panel()
         care_team_panel()
         vault_transfer(account)
         sign_out()
