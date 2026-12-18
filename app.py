@@ -101,6 +101,8 @@ import agentsui                # noqa: E402
 st.markdown(agentsui.CSS, unsafe_allow_html=True)
 import theme_iris              # noqa: E402
 st.markdown(theme_iris.CSS, unsafe_allow_html=True)
+import ui_kit                  # noqa: E402
+st.markdown(ui_kit.CSS, unsafe_allow_html=True)
 
 import pwa                     # noqa: E402
 pwa.install()                  # home-screen icon and standalone launch on a phone

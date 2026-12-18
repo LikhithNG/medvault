@@ -13,6 +13,7 @@ import providers
 import quota
 import runtime
 import ui
+import ui_kit as kit
 from session import ai_allowance, me, my_id, reader_ready, vault
 
 
@@ -27,7 +28,7 @@ def _after_911(person):
     """Under every reply that says to call 911: the call itself one tap away, then the
     patient's own emergency contact. 911 comes first on purpose - the contact is who to
     tell, not who to call."""
-    lines = "<div class='sos'><a href='tel:911'>Tap to call 911</a></div>"
+    lines = f"<div class='sos'><a href='tel:911'>{kit.icon('phone', 15)}Tap to call 911</a></div>"
     if not person:
         return lines
     who = ui.esc(person["name"]) + (f" ({ui.esc(person['relation'])})" if person["relation"] else "")
@@ -96,8 +97,21 @@ def _ask_about(contact):
     if not contact:
         return ""
     return (f"<div class='b askon'>To ask about it: <a href='tel:{contact['dial']}'>"
-            f"{ui.esc(contact['name'])}, {ui.esc(contact['phone'])}</a> — the number on "
-            f"your card.</div>")
+            f"{kit.icon('phone', 14)}{ui.esc(contact['name'])}, {ui.esc(contact['phone'])}</a>"
+            f" — the number on your card.</div>")
+
+
+FINDING_TAG = {"bad": "Needs attention", "warn": "Worth checking", "ok": "For your records"}
+
+
+def _finding(f):
+    """One outstanding item as a card: how much it matters, what it is, and who to ask."""
+    tone = f["tone"] if f["tone"] in FINDING_TAG else "warn"
+    return (f"<div class='mv-find {tone} ag-in'><div class='mv-ic'>{kit.icon('alert')}</div>"
+            f"<div><div class='tag'>{FINDING_TAG[tone]}</div>"
+            f"<div class='h'>{ui.safe(f['title'])}</div>"
+            f"<div class='b'>{ui.safe(f['body'])}</div>"
+            f"{_ask_about(f.get('contact'))}</div></div>")
 
 
 def screen_ask():
@@ -120,11 +134,8 @@ def screen_ask():
                              "medicine, no finished course still marked current, nothing "
                              "that collides with your recorded allergies."),
                     unsafe_allow_html=True)
-    for i, f in enumerate(findings):
-        st.markdown(f"<div class='hit {f['tone']} ag-in {agentsui.arrive(i)}'>"
-                    f"<div class='h'>{ui.safe(f['title'])}</div>"
-                    f"<div class='b'>{ui.safe(f['body'])}</div>"
-                    f"{_ask_about(f.get('contact'))}</div>", unsafe_allow_html=True)
+    for f in findings:
+        st.markdown(_finding(f), unsafe_allow_html=True)
 
     doctors = careteam.team(con, my_id())
     if findings:
@@ -142,7 +153,7 @@ def screen_ask():
         st.download_button("Download this as a message to my doctor",
                            data=liaison.message(me(), findings),
                            file_name="medvault-update-for-my-doctor.txt",
-                           use_container_width=True)
+                           icon=":material/download:", use_container_width=True)
 
     st.markdown(agentsui.heading(ui.section("Ask about your medicines and treatment"),
                                  "Companion"), unsafe_allow_html=True)
@@ -151,12 +162,20 @@ def screen_ask():
         st.info(f"Questions are switched off on this server ({why}). The checks above do "
                 f"not need it and are complete.")
         return
+    with st.container(key="mv-chat"):
+        _companion(con)
 
+
+def _companion(con):
+    """The conversation, in one panel: who answers, the notes on where a question goes,
+    the turns so far, the box, and three questions to start with."""
+    st.markdown(f"<div class='mv-chat-h'><div class='av'>{kit.icon('chat', 19)}</div><div>"
+                f"<b>Companion</b><span>Answers from your own records, and says when it is "
+                f"general knowledge</span></div></div>", unsafe_allow_html=True)
     st.markdown(ui.hint(*providers.notice("Your question and the text of your records are "
                                           "sent to an AI reader to answer it."),
                         label="Where it goes"), unsafe_allow_html=True)
-    st.markdown(ui.hint("Answers come from your own records, and say so when they are "
-                        "general knowledge instead.",
+    st.markdown(ui.hint("It will not tell you to change a dose or judge what is safe for you.",
                         "It will not tell you to change a dose, judge whether something is "
                         "safe for you, or check drug interactions — it has no interaction "
                         "database and will not pretend otherwise.",
@@ -188,18 +207,20 @@ def screen_ask():
         st.rerun()
 
     with st.form("askform", border=False, clear_on_submit=True):
-        q = st.text_input("Your question", key="ask_box", label_visibility="collapsed",
-                          placeholder="what is the fluticasone for?")
+        box, send = st.columns([5, 1], vertical_alignment="bottom")
+        q = box.text_input("Your question", key="ask_box", label_visibility="collapsed",
+                           placeholder="Ask about a medicine, a result or a visit…")
         # q.strip(): a question of only spaces got no answer, and drawing "no answer"
         # raised on every rerun after.
-        if st.form_submit_button("Ask", type="primary", use_container_width=True) and q.strip():
+        if send.form_submit_button("Ask", type="primary", use_container_width=True) and q.strip():
             run(q)
 
     if not log:
         st.caption("Or start with one of these:")
-        for col, example in zip(st.columns(len(EXAMPLE_QUESTIONS)), EXAMPLE_QUESTIONS):
-            if col.button(example, key=f"ex{example[:12]}", use_container_width=True):
-                run(example)
-    elif st.button("Clear this conversation", use_container_width=True):
+        with st.container(key="mv-examples", horizontal=True, gap="small"):
+            for example in EXAMPLE_QUESTIONS:
+                if st.button(example, key=f"ex{example[:12]}", width="content"):
+                    run(example)
+    elif st.button("Clear this conversation", icon=":material/refresh:", use_container_width=True):
         st.session_state["ask_log"] = []
         st.rerun()

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Adding a document, and the list of everything filed."""
+import datetime
 import re
 import time
+from itertools import groupby
 
 import streamlit as st
 
@@ -15,6 +17,7 @@ import quota
 import runtime
 import screen_trends
 import ui
+import ui_kit as kit
 from schema import KIND_ORDER, LAB_FIELDS, kind_label
 from session import (ai_allowance, clinician_view, me, reader_ready, vault,
                      visible_owners, when)
@@ -280,23 +283,88 @@ def _edited_results(labs, extra=()):
     return [row for row in rows if row["name"] and row["value"]]
 
 
+def _month(r):
+    """"December 2026" for a record dated in it, or "Undated"."""
+    try:
+        return datetime.date.fromisoformat((r.get("service_date") or "")[:10]).strftime("%B %Y")
+    except ValueError:
+        return "Undated"
+
+
+def _dated(r):
+    """15 Dec 2026 for a printed date, else what `when` says (an added-on date, or none)."""
+    try:
+        return datetime.date.fromisoformat((r.get("service_date") or "")[:10]).strftime("%-d %b %Y")
+    except ValueError:
+        return ui.esc(when(r))
+
+
+def _record_card(r, results):
+    """One record: an icon for its kind, the badge for who stands behind it, what it says."""
+    kind = r["kind"] if r["kind"] in kit.KIND_ICON else "other"
+    why = accounts.PROVENANCE.get(r.get("provenance") or "SELF", accounts.PROVENANCE["SELF"])[1]
+    return (f"<div class='mv-rec'><div class='mv-ic k-{kind}'>{kit.icon(kit.KIND_ICON[kind], 20)}</div>"
+            f"<div class='body'><div class='top'><span class='kind'>{kind_label(kind)}</span>"
+            f"{ui.provenance_badge(r)}<span class='when'>{_dated(r)}</span></div>"
+            f"<div class='title'>{ui.safe(r['title'])}</div>"
+            + (f"<div class='who'>{ui.safe(r['provider'])}</div>" if r.get("provider") else "")
+            + (f"<div class='sum'>{ui.safe(r['summary'])}</div>" if r.get("summary") else "")
+            + ui.lab_rows(results.get(r["id"]), r.get("read_by"))
+            + f"<div class='provwhy'>{why}</div>"
+            + ("" if r.get("file_size") else "<div class='nofile'>No original attached</div>")
+            + "</div></div>")
+
+
+def _record(con, r, results):
+    """A record's card with its own buttons inside it."""
+    with st.container(key=f"mv-rec-{r['id']}"):
+        st.markdown(_record_card(r, results), unsafe_allow_html=True)
+        if clinician_view():
+            if r.get("file_size"):
+                _open_original(con, r, st)
+            return
+        if st.session_state.get("confirm_delete") == r["id"]:
+            _confirm_delete(con, r)
+            return
+        left, right = st.columns([3, 1])
+        if r.get("file_size"):
+            _open_original(con, r, left)
+        if right.button("Delete", key=f"del{r['id']}", icon=":material/delete:",
+                        use_container_width=True):
+            st.session_state["confirm_delete"] = r["id"]
+            st.rerun()
+
+
+def _overview(con, groups):
+    """Three figures above the list: records, tests tracked, and who they came from."""
+    everything = db.list_records(con, owner_ids=visible_owners())
+    providers_seen = {(r.get("provider") or "").split(",")[0].strip() for r in everything} - {""}
+    st.markdown(kit.stat_row([(len(everything), "records filed"),
+                              (len(groups), "tests tracked over time"),
+                              (len(providers_seen), "doctors and clinics")]),
+                unsafe_allow_html=True)
+
+
 def screen_records():
     con = vault()
-    st.markdown(ui.section("Everything you have filed"), unsafe_allow_html=True)
-    q = st.text_input("Search", placeholder="tinnitus, amoxicillin, Lahey…",
-                      label_visibility="collapsed")
+    st.markdown(ui.section("Your records"), unsafe_allow_html=True)
+    groups = screen_trends.tracked(con)
+    _overview(con, groups)
     counts = db.counts_by_kind(con, owner_ids=visible_owners())
     options = ["all"] + [k for k in KIND_ORDER if counts.get(k)]
-    kind = st.selectbox("Type", options, label_visibility="collapsed",
-                        format_func=lambda k: ("Everything" if k == "all"
-                                               else f"{kind_label(k)} ({counts.get(k,0)})"))
+    find, pick = st.columns([3, 2])
+    q = find.text_input("Search", placeholder="tinnitus, amoxicillin, Lahey…",
+                        label_visibility="collapsed")
+    kind = pick.selectbox("Type", options, label_visibility="collapsed",
+                          format_func=lambda k: ("Everything" if k == "all"
+                                                 else f"{kind_label(k)} ({counts.get(k,0)})"))
     rows = db.list_records(con, kind=None if kind == "all" else kind, query=q or None,
                            owner_ids=visible_owners())
     also = lay_terms.expand(q)[1:] if q else []
     if also:
         st.caption("Also searched for: " + ", ".join(also))
     if not q:
-        screen_trends.results_over_time(con)
+        screen_trends.results_over_time(con, groups)
     results = db.lab_results_by_record(con, visible_owners())
 
     if not rows:
@@ -313,33 +381,13 @@ def screen_records():
         st.markdown(ui.empty(message), unsafe_allow_html=True)
         return
 
-    for r in rows:
-        st.markdown(
-            f"<div class='rec'><div class='top'>"
-            f"<span class='pill'>{kind_label(r['kind'])}</span>"
-            f"{ui.provenance_badge(r)}"
-            f"<span class='when'>{ui.esc(when(r))}</span></div>"
-            f"<div class='title'>{ui.safe(r['title'])}</div>"
-            + (f"<div class='who'>{ui.safe(r['provider'])}</div>" if r.get("provider") else "")
-            + (f"<div class='sum'>{ui.safe(r['summary'])}</div>" if r.get("summary") else "")
-            + ui.lab_rows(results.get(r["id"]), r.get("read_by"))
-            + f"<div class='provwhy'>{accounts.PROVENANCE.get(r.get('provenance') or 'SELF', accounts.PROVENANCE['SELF'])[1]}</div>"
-            + ("" if r.get("file_size") else
-               "<div class='nofile'>No original attached</div>")
-            + "</div>", unsafe_allow_html=True)
-        if clinician_view():
-            if r.get("file_size"):
-                _open_original(con, r, st)
-            continue
-        if st.session_state.get("confirm_delete") == r["id"]:
-            _confirm_delete(con, r)
-            continue
-        left, right = st.columns([3, 1])
-        if r.get("file_size"):
-            _open_original(con, r, left)
-        if right.button("Delete", key=f"del{r['id']}", use_container_width=True):
-            st.session_state["confirm_delete"] = r["id"]
-            st.rerun()
+    st.markdown(ui.section(f"Timeline · {len(rows)}"), unsafe_allow_html=True)
+    for month, group in groupby(rows, key=_month):
+        group = list(group)
+        st.markdown(f"<div class='mv-month'>{month}<em>{len(group)}</em></div>",
+                    unsafe_allow_html=True)
+        for r in group:
+            _record(con, r, results)
 
 
 def _open_original(con, r, where):
@@ -347,7 +395,8 @@ def _open_original(con, r, where):
     where.download_button("Open the original", data=full["file_bytes"],
                           file_name=full["file_name"] or "record",
                           mime=full["file_mime"] or "application/octet-stream",
-                          key=f"dl{r['id']}", use_container_width=True)
+                          key=f"dl{r['id']}", icon=":material/description:",
+                          use_container_width=True)
 
 
 def _confirm_delete(con, r):
