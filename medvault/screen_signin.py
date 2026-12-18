@@ -41,7 +41,7 @@ def screen_signin():
     for col, feature in zip(st.columns(3, gap="medium"), landing.FEATURES):
         col.markdown(landing.feature(*feature), unsafe_allow_html=True)
 
-    st.markdown(ui.section("Seven agents, one job each"), unsafe_allow_html=True)
+    st.markdown(ui.section("Eight agents, one job each"), unsafe_allow_html=True)
     st.caption("Green: no AI model, just arithmetic over a published file. Amber: an AI "
                "model reads or answers, inside limits that are written down.")
     st.markdown(agentsui.roster(), unsafe_allow_html=True)

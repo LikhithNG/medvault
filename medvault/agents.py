@@ -167,6 +167,26 @@ AGENTS = AGENTS + (
         "egress": (),
         "traced": False,
     },
+    {
+        "name": "Historian",
+        "madison": "Research",
+        "module": "history",
+        "entry": "evidence_pack",
+        "also": ("timeline", "search"),
+        "does": "Search every one of a patient's records - visit notes, prescriptions, "
+                "reports - and lay out each medicine's history: when it first appears, how "
+                "it began, every strength it was written at and where it stands now, each "
+                "fact with the record it came from, so the Companion answers from all of "
+                "them and not the newest few.",
+        "does_not": ("call a model", "give a start date the records do not",
+                     "say whether a medicine or a dose was right"),
+        "input": "one patient's records, their text, medicines and results + a question",
+        "output": "a cited medication history · the records that match the question",
+        "generative": False,
+        "budget_s": 2,
+        "egress": (),
+        "traced": False,
+    },
 )
 
 # What each field above is for, now that the registry is read at run time and not only

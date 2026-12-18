@@ -52,10 +52,13 @@ def test_every_madison_role_is_used():
 def test_a_shared_role_is_shared_for_a_stated_reason():
     """This used to require every agent to hold a different role. The Liaison and the
     Advocate both carry findings to a third party, so they share Performance - and a test
-    that forced a sixth, invented role would have been asserting tidiness, not truth."""
+    that forced a sixth, invented role would have been asserting tidiness, not truth.
+    The Historian shares Research with the Checker: both look facts up in data without a
+    model - the Checker in a hospital's published prices, the Historian in the patient's
+    own records."""
     from collections import Counter
     shared = {role for role, n in Counter(agents.MADISON_ROLES).items() if n > 1}
-    assert shared <= {"Performance"}, f"unexplained shared role: {shared}"
+    assert shared <= {"Performance", "Research"}, f"unexplained shared role: {shared}"
 
 
 def test_the_new_agents_are_deterministic():

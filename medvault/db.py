@@ -286,6 +286,32 @@ def get_record(con, record_id):
     return dict(row) if row else None
 
 
+def record_texts(con, owner_id):
+    """{record id: transcribed text} for one owner's records, in one round trip - the
+    Historian searches all of them, and get_record per record was one trip each.
+
+    owner_id is required: there is no "every record" here."""
+    if owner_id is None:
+        return {}
+    cur = con.execute("SELECT id, raw_text FROM records WHERE owner_id = ?", (owner_id,))
+    return {r["id"]: r["raw_text"] or "" for r in _rows(cur)}
+
+
+def history_version(con, owner_id):
+    """A value that changes whenever one owner's records or medicines do - filed, deleted,
+    marked finished - so a cached medication history knows to be read again. One round
+    trip."""
+    row = con.execute(
+        "SELECT (SELECT COUNT(*) FROM records WHERE owner_id = ?),"
+        " (SELECT COALESCE(MAX(id), 0) FROM records WHERE owner_id = ?),"
+        " (SELECT COUNT(*) FROM medications m JOIN records r ON r.id = m.record_id"
+        "  WHERE r.owner_id = ?),"
+        " (SELECT COALESCE(SUM(m.active), 0) FROM medications m JOIN records r"
+        "  ON r.id = m.record_id WHERE r.owner_id = ?)",
+        (owner_id, owner_id, owner_id, owner_id)).fetchone()
+    return tuple(row)
+
+
 def delete_record(con, record_id, owner_id):
     """Delete one of this account's records, and the medicines and results that came off it.
 

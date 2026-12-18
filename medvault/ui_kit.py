@@ -154,6 +154,34 @@ CSS = """
 :is([class*="st-key-mv-med"],[class*="st-key-mv-rec"],[class*="st-key-mv-panel"]) details{
   border-radius:14px!important;border-color:var(--line-soft)!important;background:#FAFAFC}
 
+/* ---- Records: medication history (the Historian) --------------------------------- */
+.mv-hist{display:flex;gap:.75rem;align-items:flex-start;padding:.75rem 0 .2rem;
+  border-top:1px solid var(--line-soft)}
+.mv-hist:first-child{border-top:0;padding-top:.2rem}
+.mv-hist .mv-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#EEEDFD,#E2E0FC);color:var(--accent);flex:none}
+.mv-hist:is(.stopped,.ended,.mentioned) .mv-ic{background:#F2F2F6;color:var(--faint)}
+.mv-hist .body{flex:1;min-width:0}
+.mv-hist .top{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.mv-hist .n{font-size:15.5px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.mv-hist .d{font-size:13.5px;color:var(--soft);margin-top:.15rem;line-height:1.45}
+.mv-hist .d b{color:var(--ink);font-weight:600}
+.mv-hist .d .since{color:var(--faint)}
+.mv-hist details{margin-top:.45rem;border:1px solid var(--line-soft);border-radius:12px;
+  background:#FAFAFC;padding:.35rem .65rem}
+.mv-hist summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--accent)}
+.mv-tl{list-style:none;margin:.5rem 0 .2rem .35rem;padding:0 0 0 1rem;
+  border-left:2px solid var(--lilac-line)}
+.mv-tl li{position:relative;margin:0 0 .55rem;font-size:13px;color:var(--soft);line-height:1.4}
+.mv-tl li::before{content:"";position:absolute;left:calc(-1rem - 5px);top:.32rem;width:8px;
+  height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px #FAFAFC}
+.mv-tl li:is(.mentioned,.continued)::before{background:var(--lilac-line)}
+.mv-tl li.stopped::before{background:var(--faint)}
+.mv-tl .when{font-weight:700;color:var(--ink)}
+.mv-tl .act{font-weight:600;color:var(--ink)}
+.mv-tl .src{color:var(--faint)}
+.mv-tl q{display:block;font-style:italic;color:var(--soft);margin-top:.1rem;quotes:"“" "”"}
+
 /* ---- Medicines: today ------------------------------------------------------------ */
 .mv-hero{display:flex;align-items:center;justify-content:space-between;gap:1rem;
   border-radius:24px;padding:1.15rem 1.2rem;margin:.2rem 0 1rem;color:#fff;

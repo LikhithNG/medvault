@@ -31,10 +31,13 @@ It does not check drug interactions. There is no interaction database here, and 
 that quietly does not run is worse than one that is absent.
 """
 import datetime
+import logging
 import re
 
 import db
 from safety import directs, is_decision, is_emergency  # noqa: F401
+
+log = logging.getLogger("medvault.ask")
 
 # ---- what the model may never do -------------------------------------------
 
@@ -267,7 +270,8 @@ def brief(con, owner_id, today=None):
 
 RECORDS_WITH_TEXT = 8      # how many documents get their transcribed text included
 CHARS_PER_RECORD = 900
-MAX_CONTEXT = 14000
+MAX_CONTEXT = 20000      # the Historian's worked history and matching documents come first;
+                         # this leaves the full record list room behind them
 
 
 # The id the emergency card is cited by. Record ids start at 1, so 0 is never a record's.
@@ -289,11 +293,16 @@ def lab_line(t):
             + (f" · flag on the report: {one(t['flag'])}" if t.get("flag") else ""))
 
 
-def context_pack(con, owner_id):
+def context_pack(con, owner_id, preface="", text_for=None):
     """Their records, flattened into the text the model answers from.
 
     Returns (text, sources) where sources maps a record id to the record, so an answer that
     cites one can be shown next to the card it came from.
+
+    `preface` goes straight after the card - the Historian's worked history and the
+    records that match the question - so a cut for length takes the oldest headers, never
+    the evidence. `text_for`, if given, is the record ids whose document text goes in the
+    list; by default it is the newest RECORDS_WITH_TEXT.
     """
     profile = db.get_profile(con, owner_id)
     records = db.list_records(con, owner_id=owner_id, limit=60)
@@ -310,6 +319,8 @@ def context_pack(con, owner_id):
                        ("allergies", "Allergies"), ("conditions", "Ongoing conditions")):
         if profile.get(key):
             parts.append(f"- {label}: {profile[key]}")
+    if preface:
+        parts.append("\n" + preface)
 
     listed = {r["id"] for r in records}
     results = db.lab_results_by_record(con, [owner_id])
@@ -352,7 +363,7 @@ def context_pack(con, owner_id):
             parts.append(f"    result: {lab_line(t)}")
         if len(mine) > RESULTS_PER_RECORD:
             parts.append(f"    and {len(mine) - RESULTS_PER_RECORD} more results on the report")
-        if i < RECORDS_WITH_TEXT:
+        if (i < RECORDS_WITH_TEXT) if text_for is None else (r["id"] in text_for):
             full = db.get_record(con, r["id"]) or {}
             text = (full.get("raw_text") or "").strip()
             if text:
@@ -402,6 +413,13 @@ RULES, in order of importance:
    says about it.
 3. Answer from THEIR RECORDS below wherever the records contain the answer, and put every
    record number you used in records_used. That is kind "from_records".
+3a. MEDICATION HISTORY, when it is there, was read out of every one of their records by a
+   search that uses no AI. Use it for when a medicine was started, how long they have
+   taken it, how its dose changed and which medicines they took before, and cite the
+   record numbers its lines name. Its first date is the first time a medicine appears in
+   these records: if that entry says continued, say they were already taking it by then
+   and that the records do not say when it began. A latest prescription date is not a
+   start date.
 4. You may explain what a medicine, test or procedure generally is and what it is generally
    for. That is kind "general" — it is textbook knowledge, not a statement about this
    person, and you must not dress it up as one.
@@ -411,7 +429,9 @@ RULES, in order of importance:
    database and you cannot check one.
 7. Plain English, the way you would explain it to someone across a table. No headings, no
    bullet lists, no markdown. Two short paragraphs at most. Do not open by restating the
-   question.
+   question. If the question is about the patient in the third person - he, she, they or
+   their name, as a relative or carer would ask it - answer in the third person too, not
+   as "you".
 
 <records>
 {context}
@@ -518,6 +538,20 @@ def _contained(text):
     return _TAGS.sub(lambda m: m.group(0).replace("<", "‹").replace(">", "›"), text or "")
 
 
+def _evidence(con, owner_id, question):
+    """(text, sources, found): the Historian's evidence for this question - or, if the
+    Historian fails, the plain pack, so a fault in the search costs an answer its depth
+    and never the answer. The failure is logged with its traceback, not swallowed, and
+    `found` is None so the screen does not claim a search that did not happen."""
+    import history
+    try:
+        return history.evidence_pack(con, owner_id, question)
+    except Exception:
+        log.exception("the Historian failed; answering from the plain context pack")
+        text, sources = context_pack(con, owner_id)
+        return text, sources, None
+
+
 def answer(con, owner_id, question, reader=None, deadline=None, permit=None):
     """Returns {kind, answer, records_used, sources, model, error}.
 
@@ -543,7 +577,7 @@ def answer(con, owner_id, question, reader=None, deadline=None, permit=None):
         return {"kind": "capped", "answer": None, "records_used": [], "sources": {},
                 "model": None, "error": None}
 
-    context, sources = context_pack(con, owner_id)
+    context, sources, searched = _evidence(con, owner_id, question)
     if reader is None:
         import gemini as reader
 
@@ -557,7 +591,8 @@ def answer(con, owner_id, question, reader=None, deadline=None, permit=None):
     if not result.get("ok"):
         return {"kind": "error", "answer": None, "records_used": [], "sources": {},
                 "model": result.get("model"), "error": result.get("error"),
-                "attempts": result.get("attempts"), "timed_out": result.get("timed_out")}
+                "attempts": result.get("attempts"), "timed_out": result.get("timed_out"),
+                "searched": searched}
 
     # Nothing in the answer is trusted, its shape included. {} or a blank answer was shown
     # as an empty "general information" bubble and recorded as a success; a list, a string
@@ -571,12 +606,12 @@ def answer(con, owner_id, question, reader=None, deadline=None, permit=None):
     if isinstance(out, dict) and out.get("kind") == "emergency":
         return {"kind": "emergency", "answer": EMERGENCY_ANSWER, "records_used": [],
                 "sources": {}, "model": result.get("model"),
-                "attempts": result.get("attempts"), "guarded": "label"}
+                "attempts": result.get("attempts"), "guarded": "label", "searched": searched}
     text = out.get("answer") if isinstance(out, dict) else None
     if not isinstance(text, str) or not text.strip():
         return {"kind": "error", "answer": None, "records_used": [], "sources": {},
                 "model": result.get("model"), "attempts": result.get("attempts"),
-                "error": "the reader did not return an answer"}
+                "error": "the reader did not return an answer", "searched": searched}
     kind = out.get("kind") if isinstance(out.get("kind"), str) and out["kind"] in KIND_LABEL \
         else "general"
     cited = out.get("records_used")
@@ -594,7 +629,7 @@ def answer(con, owner_id, question, reader=None, deadline=None, permit=None):
     # fixed words, not the model's own under that label.
     if kind == "for_prescriber":
         return {**decision(con, owner_id, question), "model": result.get("model"),
-                "attempts": result.get("attempts"), "guarded": "label"}
+                "attempts": result.get("attempts"), "guarded": "label", "searched": searched}
 
     # The second lock. A question that did not look like a dose decision can still get an
     # answer that makes one; if the words tell somebody to stop, skip or double a dose,
@@ -602,9 +637,10 @@ def answer(con, owner_id, question, reader=None, deadline=None, permit=None):
     text = text.strip()
     if directs(text):
         return {**decision(con, owner_id, question), "model": result.get("model"),
-                "attempts": result.get("attempts"), "guarded": "directive"}
+                "attempts": result.get("attempts"), "guarded": "directive",
+                "searched": searched}
 
     return {"kind": kind, "answer": text,
             "records_used": used, "sources": {i: sources[i] for i in used},
             "model": result.get("model"), "attempts": result.get("attempts"),
-            "error": None}
+            "error": None, "searched": searched}

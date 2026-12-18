@@ -21,6 +21,7 @@ EXAMPLE_QUESTIONS = [
     "What is each of my medicines for?",
     "What did my last scan find?",
     "Why am I taking two antibiotics?",
+    "Which medicines have I taken before, and when did each start?",
 ]
 
 
@@ -87,6 +88,12 @@ def _render_turn(turn, sos=None):
     # lands. An answer the model never gave (an emergency, a refused dose question) is
     # still the Companion's, so it is stamped the same way.
     who = agentsui.stamp("Companion", f"answered in {turn['took']}") if turn.get("took") else ""
+    # and the search behind it, when there was one: every record read, not the newest few
+    found = a.get("searched")
+    if found:
+        matched = len(found.get("matched") or [])
+        who += agentsui.stamp("Historian", f"searched all {found['searched']} records · "
+                                           f"{matched} matched the question")
     st.markdown(f"<div class='bubble a ag-in ag-i2'><span class='badge {tone}'>"
                 f"{label}</span>{body}{srcs}{who}</div></div>", unsafe_allow_html=True)
 

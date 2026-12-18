@@ -15,11 +15,12 @@ import lay_terms
 import providers
 import quota
 import runtime
+import screen_history
 import screen_trends
 import ui
 import ui_kit as kit
 from schema import KIND_ORDER, LAB_FIELDS, kind_label
-from session import (ai_allowance, clinician_view, me, reader_ready, vault,
+from session import (ai_allowance, clinician_view, local_now, me, reader_ready, vault,
                      visible_owners, when)
 
 
@@ -365,6 +366,11 @@ def screen_records():
         st.caption("Also searched for: " + ", ".join(also))
     if not q:
         screen_trends.results_over_time(con, groups)
+        # one person's medicines over time; a clinician with several patients reviews
+        # each in their own vault
+        owners = visible_owners()
+        if len(owners) == 1:
+            screen_history.medication_history(con, owners[0], local_now().date())
     results = db.lab_results_by_record(con, visible_owners())
 
     if not rows:
