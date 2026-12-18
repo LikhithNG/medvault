@@ -45,6 +45,7 @@ POOL = [m.strip() for m in os.environ.get(
 # Retirement is timed, not permanent - see pool_state. This server outlives the daily
 # cap it was retiring models against.
 _exhausted = pool_state.new_state()
+_cooling = pool_state.new_state()      # models that hung recently, asked last
 
 def pool_status():
     return {'pool': POOL, 'exhausted': pool_state.retired(_exhausted, POOL),
@@ -108,7 +109,7 @@ def generate(prompt, schema=None, temperature=0.0, model=None, image=None,
     up to four retries - so a question asked of the Companion could wait minutes, and one
     took 46 seconds to answer.
     """
-    global _exhausted
+    global _exhausted, _cooling
     budget = DEADLINE if deadline is None else deadline
     stop_at = time.time() + budget
     if model:
@@ -116,7 +117,7 @@ def generate(prompt, schema=None, temperature=0.0, model=None, image=None,
                              budget=budget, request_timeout=request_timeout)
     last = {'ok': False, 'error': 'no models available', 'attempts': 0}
     first = [m for m in (prefer or ()) if m in POOL]
-    for m in first + [m for m in POOL if m not in first]:
+    for m in pool_state.warm_first(first + [m for m in POOL if m not in first], _cooling):
         if pool_state.is_retired(_exhausted, m):
             continue
         if _remaining(stop_at) < MIN_CALL_SECONDS:
@@ -130,6 +131,8 @@ def generate(prompt, schema=None, temperature=0.0, model=None, image=None,
             r['model'] = m
             return r
         last = r
+        if pool_state.is_timeout(r.get('error', '')):
+            _cooling = pool_state.cool(_cooling, m)    # it hung: ask it last for a while
         # A 503 means this model is overloaded right now, which is the other thing a pool
         # is for; so is a model that hung, or that this key cannot reach. Tried on a day
         # when gemini-3.8-flash returned 503 to every request, the pool gave up after one

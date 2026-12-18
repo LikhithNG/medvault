@@ -253,15 +253,16 @@ OK = {"candidates": [{"content": {"parts": [{"text": '{"answer": "fine"}'}]}}]}
 
 def _pool(behaviour, **kwargs):
     clock, monkey, undo = _PerModel(behaviour), [], _key("GEMINI_API_KEY")
-    saved_pool, saved_state = gemini.POOL, gemini._exhausted
+    saved_pool, saved_state, saved_cool = gemini.POOL, gemini._exhausted, gemini._cooling
     gemini.POOL, gemini._exhausted = list(behaviour), gemini.pool_state.new_state()
+    gemini._cooling = gemini.pool_state.new_state()
     _patched(gemini, clock, monkey)
     try:
         out = gemini.generate("q", schema={"type": "object"}, **kwargs)
         retired = [m for m in behaviour if gemini.pool_state.is_retired(gemini._exhausted, m)]
     finally:
         _restore(monkey); undo()
-        gemini.POOL, gemini._exhausted = saved_pool, saved_state
+        gemini.POOL, gemini._exhausted, gemini._cooling = saved_pool, saved_state, saved_cool
     return out, clock.asked, retired
 
 
@@ -443,6 +444,51 @@ def test_a_line_with_no_code_and_no_amount_is_not_a_charge():
     assert extract._clean_line({"code": None, "description": "x", "charged": "0.00"}) is None
     kept = extract._clean_line({"code": "99211", "description": "NURSE VISIT", "charged": 0})
     assert kept and kept["charged"] == 0.0
+
+
+def _pool_twice(behaviour, **kwargs):
+    """Two callers in a row through one pool: the second sees what the first learned."""
+    clock, monkey, undo = _PerModel(behaviour), [], _key("GEMINI_API_KEY")
+    saved = gemini.POOL, gemini._exhausted, gemini._cooling
+    gemini.POOL = list(behaviour)
+    gemini._exhausted, gemini._cooling = gemini.pool_state.new_state(), gemini.pool_state.new_state()
+    _patched(gemini, clock, monkey)
+    try:
+        first = gemini.generate("q", schema={"type": "object"}, **kwargs)
+        asked_first, clock.asked = clock.asked, []
+        second = gemini.generate("q", schema={"type": "object"}, **kwargs)
+    finally:
+        _restore(monkey); undo()
+        gemini.POOL, gemini._exhausted, gemini._cooling = saved
+    return (first, asked_first), (second, clock.asked)
+
+
+def test_a_model_that_hung_goes_to_the_back_of_the_pool_for_the_next_caller():
+    """On 18 December 2026 the pool's first two models hung. Each photo waited out both
+    request caps before reaching the light model that answered, and the Reader's budget ran
+    out first. A model that hangs is now asked last for a while, so the next caller starts
+    with one that answers."""
+    (first, asked1), (second, asked2) = _pool_twice({"m0": TimeoutError("timed out"), "m1": OK},
+                                                     deadline=60, request_timeout=12)
+    assert first["ok"] and asked1 == ["m0", "m1"], asked1
+    assert second["ok"] and asked2 == ["m1"], asked2
+
+
+def test_a_cooling_model_is_moved_back_never_dropped():
+    pool_state = gemini.pool_state
+    hung = pool_state.cool(pool_state.new_state(), "m0", now=1000)
+    assert pool_state.warm_first(["m0", "m1", "m2"], hung, now=1001) == ["m1", "m2", "m0"]
+    assert pool_state.warm_first(["m0"], hung, now=1001) == ["m0"]
+    later = 1000 + pool_state.COOL_SECONDS + 1
+    assert pool_state.warm_first(["m0", "m1", "m2"], hung, now=later) == ["m0", "m1", "m2"]
+
+
+def test_the_reader_has_room_for_two_hung_models_and_one_that_answers():
+    """Measured reads took 6.4 and 9.6 seconds. Two models hanging to their cap must still
+    leave a working one enough of the budget to read the page."""
+    import agents
+    reader = agents.BY_NAME["Reader"]
+    assert reader["budget_s"] - 2 * reader["request_s"] >= 20, reader
 
 
 if __name__ == "__main__":

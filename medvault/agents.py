@@ -43,7 +43,9 @@ AGENTS = (
         "output": "line_items[] · kind, date, provider, title, summary, medications[]",
         "generative": True,
         "budget_s": 90,
-        "request_s": 45,
+        # Measured reads took 6.4 and 9.6 s. At 45 s, two hung models spent the whole budget
+        # before a working one was asked; at 30 s a third model still has 30 s to read.
+        "request_s": 30,
         "egress": ("Google Gemini: the page image, or its text layer",
                    "Groq: a bill's text layer, when a Groq key is set"),
         "traced": True,

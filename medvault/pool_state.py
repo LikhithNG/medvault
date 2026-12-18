@@ -48,6 +48,32 @@ def available(state, pool, now=None):
     return [m for m in pool if not is_retired(state, m, now)]
 
 
+# Ten minutes. A model that hangs to its request cap usually hangs for the next caller too:
+# on 18 December 2026 the pool's first two models did, and every photo waited out both caps
+# before reaching the light model that answered. A hung model is asked last for this long -
+# moved to the back of the pool, never dropped, so a pool of hung models still answers.
+COOL_SECONDS = int(os.environ.get("POOL_COOL_SECONDS", "600"))
+
+
+def cool(state, model, now=None):
+    """Record that `model` hung. Returns a new state; `state` is not touched."""
+    return retire(state, model, now)
+
+
+def is_cooling(state, model, now=None):
+    at = state.get(model)
+    if at is None:
+        return False
+    now = now if now is not None else time.time()
+    return (now - at) < COOL_SECONDS
+
+
+def warm_first(order, state, now=None):
+    """`order` with the models that hung recently moved to the back, each group in order."""
+    cooling = [m for m in order if is_cooling(state, m, now)]
+    return [m for m in order if m not in cooling] + cooling
+
+
 def after_failure(result):
     """What a pool does after one model fails, for both clients alike.
 
