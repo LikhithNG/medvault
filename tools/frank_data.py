@@ -24,7 +24,7 @@ CARDIO = "Dr. Elena Park, Boston Heart Associates"
 ED = "Hospital U"
 URGENT = "CityCare Urgent Care, Dorchester"
 
-PATIENT = {"email": "frank@medvault-demo.test", "role": "patient",
+PATIENT = {"email": "demousername@medvault-demo.test", "role": "patient",
            "display_name": "Frank Russo"}
 CLINICIAN = {"email": "dr.nair@medvault-demo.test", "role": "clinician",
              "display_name": "Dr. Priya Nair",

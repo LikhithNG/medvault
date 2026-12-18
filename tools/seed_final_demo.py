@@ -5,6 +5,8 @@ demo needs it to say.
     .venv/bin/python tools/seed_final_demo.py --live              # the hosted database
     .venv/bin/python tools/seed_final_demo.py --db scratch.db     # a local file
     .venv/bin/python tools/seed_final_demo.py --live --verify     # check only; writes nothing
+    .venv/bin/python tools/seed_final_demo.py --live --existing   # fill an account made on the
+                                                                  # sign-up form; no password asked
 
 You choose Frank's password: it is asked for in your own terminal and never shown or
 stored. If the demo clinician (Dr. Priya Nair) is not in the database yet - a fresh local
@@ -83,10 +85,6 @@ def dose_plan(meds, today):
 def seed(con, pw, today=PRESENTATION):
     """Write Frank's vault. Raises AlreadySeeded, before writing anything, if he exists."""
     import accounts
-    import careteam
-    import db
-    import doselog
-    import schema
     if _account_id(con, F.PATIENT["email"]):
         raise AlreadySeeded(F.PATIENT["email"])
     doctor_id = _account_id(con, F.CLINICIAN["email"])
@@ -101,7 +99,34 @@ def seed(con, pw, today=PRESENTATION):
                                        role="patient", display_name=F.PATIENT["display_name"])
     if problem:
         raise RuntimeError(f"patient: {problem}")
-    pid = patient["id"]
+    return fill(con, patient["id"], doctor_id, today)
+
+
+def fill_existing(con, today=PRESENTATION):
+    """Frank's vault, written into an account someone made on the sign-up form - so the
+    password was typed there, by its owner, and this tool never sees it. Refuses an account
+    that is missing, is not a patient, or already holds records."""
+    import db
+    pid, doctor_id = _account_id(con, F.PATIENT["email"]), _account_id(con, F.CLINICIAN["email"])
+    if not pid:
+        raise SystemExit(f"No account for {F.PATIENT['email']} yet: make it on the sign-up form first.")
+    if not doctor_id:
+        raise SystemExit(f"No account for {F.CLINICIAN['email']}: run without --existing to make her.")
+    role = con.execute("SELECT role FROM accounts WHERE id = ?", (pid,)).fetchone()["role"]
+    if role != "patient":
+        raise SystemExit(f"{F.PATIENT['email']} is a {role} account, not a patient. Nothing was written.")
+    if db.list_records(con, owner_id=pid, limit=1):
+        raise SystemExit(f"{F.PATIENT['email']} already holds records. Nothing was written.")
+    con.execute("UPDATE accounts SET display_name = ? WHERE id = ?", (F.PATIENT["display_name"], pid))
+    return fill(con, pid, doctor_id, today)
+
+
+def fill(con, pid, doctor_id, today=PRESENTATION):
+    """The card, records, care team, confirmations, stock and dose log for account `pid`."""
+    import careteam
+    import db
+    import doselog
+    import schema
     db.save_profile(con, pid, F.PROFILE)
     for r in F.RECORDS:
         # Lab results arrive as the portal's own record file, which no AI reads.
@@ -199,6 +224,8 @@ def main():
     where.add_argument("--live", action="store_true", help="the hosted database")
     parser.add_argument("--verify", action="store_true", help="check only; write nothing")
     parser.add_argument("--password-file", help="Frank's password, then the clinician's")
+    parser.add_argument("--existing", action="store_true",
+                        help="fill an account already made on the sign-up form; asks no password")
     parser.add_argument("--today", default=PRESENTATION.isoformat(),
                         help="the day the demo is given (YYYY-MM-DD)")
     args = parser.parse_args()
@@ -210,7 +237,10 @@ def main():
         raise SystemExit("--live, but no hosted database is configured in the environment.")
     con = db.connect() if args.live else db.connect(args.db)
     target = "the hosted database" if args.live else args.db
-    if not args.verify:
+    if args.existing and not args.verify:
+        ids = fill_existing(con, today)
+        print(f"filled {target}: Frank {ids['patient']}, Dr. Nair {ids['clinician']}")
+    elif not args.verify:
         if _account_id(con, F.PATIENT["email"]):
             raise SystemExit(f"Not seeded - Frank is already in {target}. Nothing was written.")
         pw = ask_passwords(args.password_file,
