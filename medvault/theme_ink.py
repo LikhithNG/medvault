@@ -94,7 +94,9 @@ h1,h2,h3,.panelhead,.idcard .who,.mv-hero-t,.hero h1,.mvname{
 .eyebrow{color:#FFFFFF;background:var(--ink);border:0;border-radius:0;box-shadow:none;
   font-family:var(--mono);letter-spacing:.07em}
 .eyebrow i{background:#FFFFFF;box-shadow:none;border-radius:0}
-.hero h1{color:var(--ink);line-height:1.08}
+/* Dela Gothic's ascent and descent are tall: at a tight line height the black highlight on
+   one line covered the bottom of the line above it */
+.hero h1{color:var(--ink);line-height:1.3}
 .hero h1 em{font-family:var(--display)!important;font-style:normal;color:#FFFFFF;background:var(--ink);
   -webkit-text-fill-color:#FFFFFF;padding:0 .14em;
   -webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -102,6 +104,7 @@ h1,h2,h3,.panelhead,.idcard .who,.mv-hero-t,.hero h1,.mvname{
 .ticks span{color:var(--ink);background:#FFFFFF;border:1.5px solid var(--ink);
   border-radius:999px;box-shadow:none;font-weight:600}
 .ticks svg{display:none}
+.ticks{margin-bottom:1.1rem}
 .ticks span::before{content:"=";font-family:var(--mono);font-weight:700;margin-right:.15rem}
 
 /* the sign-in panel and the feature cards are comic panels on the paper */
