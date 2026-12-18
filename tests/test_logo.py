@@ -97,11 +97,27 @@ def test_the_rail_names_the_brand():
 
 
 def test_the_theme_stylesheet_is_whole():
-    """The theme splices in fonts and two balloons; a leftover placeholder is a dead rule."""
+    """The theme splices in its fonts; a leftover placeholder is a dead rule."""
     import theme_ink
     assert "__" not in theme_ink.CSS
     assert theme_ink.CSS.count("<style>") == 1 and theme_ink.CSS.count("</style>") == 1
     assert "Dela+Gothic+One" in theme_ink.CSS and "Atkinson+Hyperlegible" in theme_ink.CSS
+
+
+def test_inside_the_app_the_brand_is_quiet():
+    """The comic voice belongs on the website and in the posts. Inside the app a family is
+    dealing with an illness, so the theme keeps the ink, the logo and the legible type and
+    drops the screentone, the hard offset shadows, the balloon font and the shouting
+    balloons. Dela Gothic One is kept for the wordmark only."""
+    import re
+    import theme_ink
+    css = theme_ink.CSS
+    assert "radial-gradient(#" not in css, "screentone dots"
+    assert not re.search(r"\b\d+px \d+px 0 #", css), "hard offset shadow"
+    assert "Shantell" not in css
+    assert "data:image/svg+xml" not in css, "a balloon drawn into a bill verdict"
+    display = [m.group(0) for m in re.finditer(r"[^{}]*\{[^}]*var\(--logo\)[^}]*\}", css)]
+    assert display and all(".mvname" in r or "tablist" in r for r in display), display
 
 
 def test_the_shout_is_its_own_drawing_and_escapes_cleanly():
