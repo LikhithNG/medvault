@@ -203,7 +203,7 @@ def message(patient, items, today=None):
     """The update as words a patient can send their doctor themselves."""
     today = today or datetime.date.today()
     name = patient.get("display_name") or "your patient"
-    lines = [f"MedVault update for {name} · {today:%-d %B %Y}", "",
+    lines = [f"Tallyguard update for {name} · {today:%-d %B %Y}", "",
              "These are things my own records say are outstanding. They come from the "
              "documents I have filed, not from a symptom check, and the vault holds only "
              "what I have uploaded.", ""]

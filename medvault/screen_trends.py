@@ -10,9 +10,9 @@ import ui_kit as kit
 from session import visible_owners
 
 MAX_TESTS = 30          # the most-measured first; a vault with more is scrolled, not drawn
-# The Deep Iris tokens (theme_iris.py): the accent passes contrast on the card as a mark,
-# and the axes wear the muted text token and the hairline, so the line is what is read.
-ACCENT, MUTED, HAIRLINE, CARD = "#403CD5", "#5E5E86", "#ECECF3", "#FFFFFF"
+# The ink tokens (theme_ink.py): the line is ink, and the axes wear the muted text token
+# and the hairline, so the line is what is read.
+ACCENT, MUTED, HAIRLINE, CARD = "#111111", "#595959", "#E2E2E2", "#FFFFFF"
 
 
 def _chart(group):
@@ -83,7 +83,7 @@ def results_over_time(con, groups=None):
     st.markdown(ui.section(f"Results over time · {len(groups)} test{'' if len(groups) == 1 else 's'}"),
                 unsafe_allow_html=True)
     st.caption("Each test's values from every record, oldest first. The flags are the lab's "
-               "own: MedVault does not judge whether a result is normal.")
+               "own: Tallyguard does not judge whether a result is normal.")
     shown = groups[:MAX_TESTS]
     st.markdown(f"<div class='mv-tiles'>{''.join(_tile(g) for g in shown)}</div>",
                 unsafe_allow_html=True)

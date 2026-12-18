@@ -56,7 +56,7 @@ def hero():
     return (
         "<div class='hero'>"
         "<div class='eyebrow'><i></i>Records and bills, one app</div>"
-        "<h1>Your medical history, and the <em>bill that follows it</em>.</h1>"
+        "<h1>Catch the charge <em>that never happened</em>.</h1>"
         "<p class='lead'>Keep every prescription, report and discharge summary in one "
         "place — then check the hospital's bill, line by line, against the price that "
         "hospital published and the national Medicare allowance.</p>"

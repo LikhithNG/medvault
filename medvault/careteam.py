@@ -36,7 +36,7 @@ def add(con, patient_id, clinician_email):
     # Deliberately one message for "no account" and "not a verified clinician": telling a
     # stranger which emails belong to patients would leak who uses this service.
     if not clinician or not accounts.is_verified_clinician(clinician):
-        return None, ("No verified clinician has that email. They need a MedVault "
+        return None, ("No verified clinician has that email. They need a Tallyguard "
                       "clinician account with a registry-checked NPI first.")
     if clinician["id"] == patient_id:
         return None, "You cannot add yourself."

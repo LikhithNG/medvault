@@ -20,7 +20,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 if str(HERE / "medvault") not in sys.path:      # once, not once per click
     sys.path.insert(0, str(HERE / "medvault"))
 
-st.set_page_config(page_title="MedVault — your records, and the bill that follows",
+st.set_page_config(page_title="Tallyguard — your records, and the bill that follows",
                    page_icon=str(HERE / "static" / "icon-192.png"),
                    layout="centered", initial_sidebar_state="collapsed")
 
@@ -99,10 +99,11 @@ import ui                      # noqa: E402
 st.markdown(ui.CSS, unsafe_allow_html=True)
 import agentsui                # noqa: E402
 st.markdown(agentsui.CSS, unsafe_allow_html=True)
-import theme_iris              # noqa: E402
-st.markdown(theme_iris.CSS, unsafe_allow_html=True)
 import ui_kit                  # noqa: E402
 st.markdown(ui_kit.CSS, unsafe_allow_html=True)
+# Tallyguard's ink-and-tone identity, last so it wins over every layer above it
+import theme_ink               # noqa: E402
+st.markdown(theme_ink.CSS, unsafe_allow_html=True)
 
 import pwa                     # noqa: E402
 pwa.install()                  # home-screen icon and standalone launch on a phone

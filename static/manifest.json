@@ -1,13 +1,13 @@
 {
-  "name": "MedVault \u2014 your medical records",
-  "short_name": "MedVault",
+  "name": "Tallyguard \u2014 your records and your bills",
+  "short_name": "Tallyguard",
   "description": "Every piece of your medical paperwork, on the phone in your pocket.",
   "start_url": "../../",
   "scope": "../../",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F4F4F6",
-  "theme_color": "#16165C",
+  "background_color": "#FFFFFF",
+  "theme_color": "#111111",
   "icons": [
     {
       "src": "icon-192.png",

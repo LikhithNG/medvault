@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """The mark, and the stylesheet that carries it.
 
-These are not aesthetic tests — nobody can assert that a shield looks right. They cover the
-three ways this particular drawing can break silently:
+These are not aesthetic tests - nobody can assert that a balloon looks right. They cover the
+ways this particular drawing can break silently:
 
   * geometry drifting outside its box, which clips the icon rather than erroring,
   * a '#' reaching a CSS data URI unescaped, which truncates the rest of the rule,
-  * two copies of the mark on one page sharing a mask id, where the second one wins and
-    the first renders as a solid square.
+  * two copies of the mark on one page colliding on a shared id,
+  * the small cut not being used where a thin line would turn to mush,
+  * the name becoming an outline nobody can select or hear.
 """
 import pathlib
 import sys
@@ -18,64 +19,95 @@ import logo   # noqa: E402
 import ui     # noqa: E402
 
 
-def test_shield_stays_inside_its_own_box():
-    # Arrange / Act
-    points = logo.shield_points()
+def test_both_cuts_stay_inside_their_own_box():
+    for cut in (logo.REGULAR, logo.SMALL):
+        # Act
+        left, top, right, bottom = logo.extent(cut)
 
-    # Assert — anything outside 0..48 is drawn outside the icon and silently clipped
-    assert points, "the shield sampled to nothing"
-    assert all(0 <= x <= logo.BOX and 0 <= y <= logo.BOX for x, y in points)
-
-
-def test_shield_is_wide_enough_to_be_a_shield():
-    points = logo.shield_points()
-    width = max(x for x, _ in points) - min(x for x, _ in points)
-    height = max(y for _, y in points) - min(y for _, y in points)
-    assert width > logo.BOX * 0.6
-    assert height > width          # taller than it is wide, or it is not a shield
+        # Assert - anything outside 0..120 is drawn outside the icon and silently clipped
+        assert 0 <= left and 0 <= top and right <= logo.BOX and bottom <= logo.BOX, cut
 
 
-def test_path_string_and_sampled_points_start_at_the_same_place():
-    """The SVG and the PNG icons are only the same drawing if they share this list."""
-    first = logo.shield_points()[0]
-    assert logo.SHIELD.startswith("M24 3.4")
-    assert first == (24.0, 3.4)
+def test_the_balloon_is_wider_than_it_is_tall_and_its_tail_hangs_below():
+    x, y, w, h, _ = logo.REGULAR["body"]
+    tip = logo.REGULAR["tail"][1]
+    assert w > h, "a speech balloon is landscape"
+    assert tip[1] > y + h, "the tail has to leave the body"
+
+
+def test_the_two_bars_sit_inside_the_body():
+    for cut in (logo.REGULAR, logo.SMALL):
+        x, y, w, h, _ = cut["body"]
+        for bx, by, bw, bh in cut["bars"]:
+            assert x < bx and bx + bw < x + w and y < by and by + bh < y + h, cut
+
+
+def test_path_starts_at_the_top_left_corner_of_the_body():
+    """The SVG and the PNG icons are only the same drawing if they share these numbers."""
+    x, y, _, _, r = logo.REGULAR["body"]
+    assert logo.balloon_path().startswith(f"M{x + r:g} {y:g}")
+    assert logo.balloon_path().endswith("Z")
 
 
 def test_data_uri_escapes_the_hash_in_a_colour():
-    # Arrange — a gradient mark contains #3B8CFF and #0A4E9E
-    svg = logo.mark(fill="gradient")
+    # Arrange - the ink mark carries #111111 and #FFFFFF
+    svg = logo.mark(fill="ink")
     assert "#" in svg
 
     # Act
     uri = logo.data_uri(svg)
 
-    # Assert — an unescaped '#' ends the URI and silently truncates the CSS rule
+    # Assert - an unescaped '#' ends the URI and silently truncates the CSS rule
     assert "#" not in uri
     assert uri.startswith("data:image/svg+xml,")
     assert '"' not in uri
 
 
-def test_two_marks_on_one_page_do_not_share_a_mask_id():
+def test_marks_carry_no_ids_so_two_on_one_page_cannot_collide():
     a, b = logo.mark(uid="a"), logo.mark(uid="b")
-    assert 'id="mvma"' in a and 'id="mvmb"' in b
-    assert 'mask="url(#mvma)"' in a and 'mask="url(#mvmb)"' in b
+    assert ' id="' not in a and ' id="' not in b
+    assert "url(#" not in a + b + logo.tile()
 
 
-def test_tile_carries_both_its_gradient_and_its_mask():
-    tile = logo.tile(uid="t")
-    assert 'url(#mvgt)' in tile and 'url(#mvmt)' in tile
+def test_the_small_cut_is_used_at_rail_size_and_the_regular_one_above_it():
+    small_stroke = f'stroke-width="{logo.SMALL["stroke"]:g}"'
+    regular_stroke = f'stroke-width="{logo.REGULAR["stroke"]:g}"'
+    assert small_stroke in logo.mark(size=logo.SMALL_AT)
+    assert regular_stroke in logo.mark(size=logo.SMALL_AT + 1)
+
+
+def test_the_white_and_mono_marks_let_the_surface_show_through():
+    assert 'fill="none"' in logo.mark(fill="white") and "#FFFFFF" in logo.mark(fill="white")
+    assert 'fill="none"' in logo.mark(fill="mono") and "currentColor" in logo.mark(fill="mono")
 
 
 def test_wordmark_keeps_the_name_as_real_text():
     """An outlined wordmark would not be selectable or read aloud."""
-    assert ">Med<" in logo.wordmark() and ">Vault<" in logo.wordmark()
+    assert ">Tallyguard<" in logo.wordmark()
 
 
 def test_stylesheet_has_no_unreplaced_placeholders():
     """CSS fails silently: a leftover __ICONS__ is just an invalid rule nobody sees."""
     assert "__" not in ui.CSS
     assert ui.CSS.count("<style>") == 1 and ui.CSS.count("</style>") == 1
+
+
+def test_the_rail_names_the_brand():
+    assert 'content:"Tallyguard"' in ui.CSS
+
+
+def test_the_theme_stylesheet_is_whole():
+    """The theme splices in fonts and two balloons; a leftover placeholder is a dead rule."""
+    import theme_ink
+    assert "__" not in theme_ink.CSS
+    assert theme_ink.CSS.count("<style>") == 1 and theme_ink.CSS.count("</style>") == 1
+    assert "Dela+Gothic+One" in theme_ink.CSS and "Atkinson+Hyperlegible" in theme_ink.CSS
+
+
+def test_the_shout_is_its_own_drawing_and_escapes_cleanly():
+    shout = logo.shout()
+    assert 'aria-label="No record"' in shout and "<polygon" in shout
+    assert "#" not in logo.data_uri(shout)
 
 
 def test_every_navigation_position_gets_an_icon():

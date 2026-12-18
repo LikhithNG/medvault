@@ -28,7 +28,7 @@ import schedule
 
 MORNING = datetime.time(9, 0)      # stock and expiry are raised once, at nine or straight away
 HEIGHT = 58
-PRIVATE_BODY = "Open MedVault to see which."
+PRIVATE_BODY = "Open Tallyguard to see which."
 
 
 def _stamp(when):
@@ -50,7 +50,7 @@ def _doses(rows, now, private):
             body = PRIVATE_BODY if private else (med.get("dose") or "As prescribed") + (f" · {note}" if note else "")
             out.append({"tag": tag, "at": _stamp(due), "title": f"Time for {what}", "body": body})
         out.append({"tag": f"{tag}-check", "at": _stamp(max(due + grace, now)), "title": f"Not marked yet: {what}",
-                    "body": f"Your {row['at']} dose. Did you take it? Tap Taken or Skip in MedVault."})
+                    "body": f"Your {row['at']} dose. Did you take it? Tap Taken or Skip in Tallyguard."})
     return out
 
 
@@ -96,7 +96,7 @@ _PAGE = """<style>
 body{margin:0;font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#45457A}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.5rem .8rem;
   border:1px solid #D8D8E3;border-radius:14px;background:#fff}
-button{font:inherit;font-weight:600;color:#fff;background:#403CD5;border:0;border-radius:999px;
+button{font:inherit;font-weight:600;color:#fff;background:#111111;border:0;border-radius:6px;
   padding:.45rem .95rem;cursor:pointer;white-space:nowrap}
 button[hidden]{display:none}
 </style>
@@ -167,7 +167,7 @@ button[hidden]{display:none}
     }
     if (N.permission === "granted") {
       var now = Date.now(), left = PLAN.filter(function (n) { return new Date(n.at).getTime() > now; }).length;
-      status.textContent = "Notifications on" + (left ? ": " + left + " more today, while MedVault is open." : ". Nothing more today.");
+      status.textContent = "Notifications on" + (left ? ": " + left + " more today, while Tallyguard is open." : ". Nothing more today.");
       button.hidden = true;
       start();
       return;

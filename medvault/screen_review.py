@@ -26,7 +26,7 @@ def your_patients(account):
                 unsafe_allow_html=True)
     if not mine:
         st.markdown(ui.empty("No patient has added you to their care team yet.<br>They do "
-                             "it from their Card screen with your MedVault email."),
+                             "it from their Card screen with your Tallyguard email."),
                     unsafe_allow_html=True)
         return
     st.markdown(ui.hint("What each patient's own records say is outstanding.",

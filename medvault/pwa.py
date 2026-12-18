@@ -37,8 +37,8 @@ HEAD = [
     # black-translucent lets the page paint under the status bar, which is what stops an
     # installed app looking like a web page with a white strip above it.
     ('meta', {'name': 'apple-mobile-web-app-status-bar-style', 'content': 'black-translucent'}),
-    ('meta', {'name': 'apple-mobile-web-app-title', 'content': 'MedVault'}),
-    ('meta', {'name': 'theme-color', 'content': '#16165C'}),
+    ('meta', {'name': 'apple-mobile-web-app-title', 'content': 'Tallyguard'}),
+    ('meta', {'name': 'theme-color', 'content': '#111111'}),
     ('meta', {'name': 'viewport',
               'content': 'width=device-width, initial-scale=1, viewport-fit=cover'}),
 ]

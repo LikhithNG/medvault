@@ -343,7 +343,7 @@ def read(data):
         return _read(_parse(data))
     except (ArithmeticError, AttributeError, TypeError, IndexError) as problem:
         # A file shaped like no C-CDA we have seen: refused, never a crash on the Add screen.
-        raise ValueError("that file is not a record file MedVault can read") from problem
+        raise ValueError("that file is not a record file Tallyguard can read") from problem
 
 
 def _read(root):

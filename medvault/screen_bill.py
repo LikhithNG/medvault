@@ -62,7 +62,7 @@ def bill_form():
         upload = st.file_uploader("Photo or PDF of the bill",
                                   type=["jpg", "jpeg", "png", "webp", "pdf"],
                                   label_visibility="collapsed", key="bill_file")
-        st.markdown(ui.hint("On a phone this opens the camera. MedVault does not keep the "
+        st.markdown(ui.hint("On a phone this opens the camera. Tallyguard does not keep the "
                             "bill.",
                             "It is read once to pull out the codes, quantities and amounts. "
                             "To keep a copy, file it as a record on the Add screen."),

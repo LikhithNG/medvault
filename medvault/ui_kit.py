@@ -1,6 +1,6 @@
 """The app-style parts for the Medicines, Ask and Records screens.
 
-Loaded after theme_iris.CSS, so these rules sit on top of the Deep Iris tokens. ui.py is
+Loaded before theme_ink.CSS, which sets the colours these rules read. ui.py is
 near its size ceiling, so the newer pieces live here: a day summary with a progress ring,
 dose rows grouped by time of day, medicine cards with a stock meter, result tiles with a
 sparkline, and a record timeline. Every helper takes text that is already escaped; none of
@@ -75,7 +75,7 @@ def ring(done, total):
             f"viewBox='0 0 {RING_SIZE} {RING_SIZE}' role='img' aria-label='{done} of {total} taken'>"
             f"<circle cx='{mid}' cy='{mid}' r='{radius}' fill='none' stroke='rgba(255,255,255,.18)' "
             f"stroke-width='{RING_STROKE}'/>"
-            f"<circle cx='{mid}' cy='{mid}' r='{radius}' fill='none' stroke='#00FFAA' "
+            f"<circle cx='{mid}' cy='{mid}' r='{radius}' fill='none' stroke='#FFFFFF' "
             f"stroke-width='{RING_STROKE}' stroke-linecap='round' "
             f"stroke-dasharray='{filled:.1f} {around:.1f}' transform='rotate(-90 {mid} {mid})'/>"
             f"<text x='50%' y='47%' text-anchor='middle' class='mv-ring-n'>{done}/{total}</text>"

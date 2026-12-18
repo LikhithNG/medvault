@@ -277,7 +277,7 @@ def _fold(line):
     return "\r\n ".join(parts)
 
 
-def calendar(day, account_label="MedVault", stamp=None):
+def calendar(day, account_label="Tallyguard", stamp=None):
     """A .ics file: one repeating event per dose time, with an alarm at the dose.
 
     Floating local times (no time zone) on purpose: "08:00" should mean eight in the
@@ -290,7 +290,7 @@ def calendar(day, account_label="MedVault", stamp=None):
     start_day = day["date"]
     slots = {}
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0",
-             "PRODID:-//MedVault//Medication schedule//EN", "CALSCALE:GREGORIAN",
+             "PRODID:-//Tallyguard//Medication schedule//EN", "CALSCALE:GREGORIAN",
              f"X-WR-CALNAME:{_escape(account_label)} medicines"]
 
     for i, dose in enumerate(day["doses"]):
@@ -315,7 +315,7 @@ def calendar(day, account_label="MedVault", stamp=None):
             + (f"\nPrescribed for: {med['reason']}" if med.get("reason") else "")
             + ("" if end else
                "\nThis course has no stated end. Delete this reminder when you stop.")
-            + "\nThe time is a suggestion from MedVault, not part of the prescription."
+            + "\nThe time is a suggestion from Tallyguard, not part of the prescription."
         )
         lines += ["BEGIN:VEVENT",
                   f"UID:medvault-{key}-dose{slots[key]}@medvault", f"SEQUENCE:{sequence}",

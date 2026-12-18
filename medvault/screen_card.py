@@ -113,7 +113,7 @@ def screen_card():
     donor = (" · organ donor" if (p.get("organ_donor") or "") == "Yes" else "")
     st.markdown(
         f"<div class='idcard'>"
-        f"<div class='brandline'>{ui.mono_mark()} MedVault · emergency card</div>"
+        f"<div class='brandline'>{ui.mono_mark()} Tallyguard · emergency card</div>"
         f"<div class='who'>{name}</div>"
         f"<div class='sub'>{e(p.get('conditions') or 'No conditions recorded')}{donor}</div>"
         f"<div class='grid'>{cellhtml}</div></div>", unsafe_allow_html=True)
@@ -196,7 +196,7 @@ def care_team_panel():
     team = careteam.team(con, my_id())
     if not team:
         st.markdown(ui.empty("No one yet.<br>Add your doctor with the email they use for "
-                             "MedVault."), unsafe_allow_html=True)
+                             "Tallyguard."), unsafe_allow_html=True)
     seen = careteam.last_seen(con, my_id())
     for doc in team:
         name = ui.safe(doc.get("display_name") or doc["email"])
@@ -226,7 +226,7 @@ def care_team_panel():
             st.session_state["confirm_remove"] = doc["id"]
             st.rerun()
     with st.form("addcare", border=False, clear_on_submit=True):
-        email = st.text_input("Your doctor's MedVault email", placeholder="doctor@clinic.org")
+        email = st.text_input("Your doctor's Tallyguard email", placeholder="doctor@clinic.org")
         if st.form_submit_button("Add to my care team", use_container_width=True) and email:
             added, problem = careteam.add(con, my_id(), email)
             if problem:

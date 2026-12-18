@@ -544,7 +544,7 @@ def _vetted(data):
     from doselog import DOSE_STATUSES, _quantity
     from schema import BLOOD_TYPES, DONOR_CHOICES, KIND_ORDER, PROFILE_FIELDS
     if not isinstance(data, dict) or not isinstance(data.get("records"), list):
-        raise ValueError("that file is not a MedVault export")
+        raise ValueError("that file is not a Tallyguard export")
     records, meds = data["records"], data.get("medications") or []
     labs = data.get("lab_results") or []         # exports from before results have none
     log = data.get("dose_log") or []             # nor, before the dose log, any doses
@@ -552,7 +552,7 @@ def _vetted(data):
     if not isinstance(meds, list) or not isinstance(labs, list) or not isinstance(log, list) \
             or not isinstance(profile, dict) \
             or not all(isinstance(r, dict) for r in records + meds + labs + log):
-        raise ValueError("that file is not a MedVault export")
+        raise ValueError("that file is not a Tallyguard export")
     if len(records) > IMPORT_MAX_RECORDS or len(meds) > IMPORT_MAX_MEDICATIONS \
             or len(labs) > IMPORT_MAX_LAB_RESULTS or len(log) > IMPORT_MAX_DOSES:
         raise ValueError(f"that file holds more than {IMPORT_MAX_RECORDS} records, so it "

@@ -49,6 +49,9 @@ VERDICTS = {
     "VAULT_THIN":    ("Your vault has nothing from around this time", "warn"),
 }
 
+# The verdicts that mean nothing you filed backs the line.
+UNSUPPORTED = ("NO_RECORD", "DATE_NO_MATCH")
+
 
 def _parse(value):
     if not value:
@@ -143,7 +146,7 @@ def check_bill(lines, records):
     for r in out:
         counts[r["verdict"]] = counts.get(r["verdict"], 0) + 1
 
-    unsupported = [r for r in out if r["verdict"] in ("NO_RECORD", "DATE_NO_MATCH")]
+    unsupported = [r for r in out if r["verdict"] in UNSUPPORTED]
     at_stake = round(sum(float(r.get("charged") or 0) for r in unsupported), 2)
 
     return out, {

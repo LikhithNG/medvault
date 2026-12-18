@@ -28,7 +28,7 @@ WHY = (f"The AI reader is Google Gemini on its free tier. Under <a href='{GEMINI
        "target='_blank' rel='noopener'>Google's terms for that tier</a>, what is sent may "
        "be used to improve Google's products, and reviewers at Google may read it. A bill "
        f"with a text layer goes to Groq first, which <a href='{GROQ_TERMS}' target='_blank' "
-       "rel='noopener'>does not keep it by default</a>. A real version of MedVault would "
+       "rel='noopener'>does not keep it by default</a>. A real version of Tallyguard would "
        "need Gemini's paid tier, where Google does not use what is sent to improve its "
        "products.")
 

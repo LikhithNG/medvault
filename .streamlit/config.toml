@@ -3,10 +3,10 @@
 # turned the paste box black and the captions invisible.
 [theme]
 base = "light"
-primaryColor = "#403CD5"
-backgroundColor = "#F4F4F6"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#16165C"
+primaryColor = "#111111"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F1F1F1"
+textColor = "#111111"
 font = "sans serif"
 
 [client]

@@ -17,7 +17,8 @@ import html
 
 import logo
 
-_MARK_MASK = logo.css_url(logo.mark(size=48, uid="m", fill="mono").replace(
+# the heavier small cut: the rail draws the mark at 30px
+_MARK_MASK = logo.css_url(logo.mark(size=24, uid="m", fill="mono").replace(
     "currentColor", "black"))
 
 CSS = """
@@ -506,7 +507,7 @@ __ICONS__
      grey - and it showed as a line struck through the name. Every box property is reset,
      not only the ones the name needs. */
   [role="tablist"]::after{
-    content:"MedVault";position:absolute;top:1.78rem;left:3.45rem;font-weight:800;
+    content:"Tallyguard";position:absolute;top:1.78rem;left:3.45rem;font-weight:800;
     font-size:19px;letter-spacing:-.035em;color:var(--ink);line-height:1;
     right:auto;bottom:auto;width:auto;height:auto;background:none!important;border:0;
     display:block}
@@ -727,7 +728,7 @@ def lab_rows(results, read_by=None):
     source = ("Copied from your patient portal's record file, not read by an AI"
               if read_by == PORTAL_READER else "Read off the report by an AI reader")
     return (f"<div class='labs'>{cells}</div><div class='labsby'>{source}; check it against the "
-            f"original. MedVault does not judge whether a result is normal.</div>")
+            f"original. Tallyguard does not judge whether a result is normal.</div>")
 
 
 def safe(text):

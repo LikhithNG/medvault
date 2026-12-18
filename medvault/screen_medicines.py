@@ -164,7 +164,7 @@ def _reminders(con, profile, rows, meds, now, day, day_start):
         st.markdown(f"<div class='mv-panel-h'>{kit.icon('clock')}Reminders and times</div>",
                     unsafe_allow_html=True)
         _notifications(con, profile, rows, meds, now)
-        st.markdown(ui.hint("Times are MedVault's suggestion, not part of the prescription.",
+        st.markdown(ui.hint("Times are Tallyguard's suggestion, not part of the prescription.",
                             "A prescription that says “twice daily” says how often, not when. "
                             "The times move with the time your day starts."),
                     unsafe_allow_html=True)
@@ -180,14 +180,14 @@ def _reminders(con, profile, rows, meds, now, day, day_start):
         if day["doses"]:
             st.download_button(
                 "Add these reminders to my phone's calendar",
-                data=schedule.calendar(day, account_label=me().get("display_name") or "MedVault"),
+                data=schedule.calendar(day, account_label=me().get("display_name") or "Tallyguard"),
                 file_name="medvault-reminders.ics", mime="text/calendar",
                 icon=":material/event:", use_container_width=True, type="primary")
-            st.markdown(ui.hint("Notifications work while MedVault is open; the calendar always.",
+            st.markdown(ui.hint("Notifications work while Tallyguard is open; the calendar always.",
                                 "A web page cannot wake a phone. Notifications come from your "
-                                "browser while MedVault is open, or installed and running in the "
+                                "browser while Tallyguard is open, or installed and running in the "
                                 "background. The calendar file rings from your phone's own "
-                                "calendar, with MedVault closed. As-needed medicines are not in it."),
+                                "calendar, with Tallyguard closed. As-needed medicines are not in it."),
                         unsafe_allow_html=True)
         history = doselog.dose_log(con, my_id())
         if history:

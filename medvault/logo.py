@@ -1,132 +1,121 @@
 #!/usr/bin/env python3
-"""The mark.
+"""The mark: a speech balloon with an equals sign in it.
 
-One shape, used at five sizes: 19px in a navigation rail, 30px in an app bar, 44px on a
-landing page, 180px on a phone's home screen, 512px in an install prompt. It is a shield
-with the cross cut *out* of it rather than drawn on top, which is the only version that
-survives being twenty pixels wide — a cross drawn in a second colour turns to mush at that
-size, a hole does not.
+Tallyguard's identity (Assignment 11, "Ink and tone") draws from manga: black ink on white
+paper, screentone dots, speech balloons. The mark is the balloon a record speaks in, and the
+two bars are the bill and the record agreeing. When a charge has no record, the brand
+shouts instead (a jagged balloon), but that is a state on the bill screen, not the logo.
 
-The geometry lives here as numbers rather than in an .svg file so that the inline SVG, the
-CSS mask and the PNG home-screen icons are the same shape by construction rather than by
-somebody remembering to re-export. tools/make_icons.py reads these same constants.
+Two cuts of one drawing. Above 24px the outline is the regular weight. At 24px and below
+(the navigation rail, the emergency card's header line) the outline and bars get heavier
+and the tail shorter, because a thin line at that size turns to grey mush.
+
+The geometry lives here as numbers rather than in an .svg file so the inline SVG, the CSS
+mask and the PNG home-screen icons are the same shape by construction. tools/make_icons.py
+reads these same constants.
 """
 from urllib.parse import quote
 
-# Deep Iris: the same colours as theme_iris.py, so the icon on a home screen matches the app.
-ACCENT = "#403CD5"
-ACCENT_BRIGHT = "#524FE1"
-ACCENT_DEEP = "#232269"
-INK = "#16165C"
+INK = "#111111"
+PAGE = "#FFFFFF"
+GRAPHITE = "#4A4A4A"
 
-BOX = 48.0  # everything below is in a 48x48 box
+BOX = 120.0          # every number below is in a 120 x 120 box
+SMALL_AT = 24        # px; this size and below get the heavier cut
+TILE_SPAN = 160.0    # the app icon's square, in the same units: the balloon fills ~70% of it
 
-# The shield, as the segments it is actually made of. Flat top with two softened corners,
-# straight shoulders, and a single curve down each side into a point — a vault door rather
-# than a heraldic crest. This list is the source of truth: the SVG path string below is
-# generated from it, and tools/make_icons.py samples the same curves to draw the PNGs, so
-# the inline mark and the home-screen icon cannot drift apart.
-SHIELD_SEGMENTS = (
-    ("M", (24.0, 3.4)),
-    ("L", (39.1, 9.1)),
-    ("Q", (40.4, 9.6), (40.4, 11.0)),
-    ("L", (40.4, 24.3)),
-    ("C", (40.4, 33.4), (33.6, 41.0), (24.0, 44.6)),
-    ("C", (14.4, 41.0), (7.6, 33.4), (7.6, 24.3)),
-    ("L", (7.6, 11.0)),
-    ("Q", (7.6, 9.6), (8.9, 9.1)),
-    ("Z",),
-)
+# x, y, width, height, corner radius of the balloon's body; then the tail as three points
+# (where it leaves the bottom edge, its tip, where it rejoins); the stroke; the two bars.
+REGULAR = {
+    "body": (6.0, 14.0, 108.0, 72.0, 16.0),
+    "tail": ((58.0, 86.0), (30.0, 108.0), (36.0, 86.0)),
+    "stroke": 8.0,
+    "bars": ((36.0, 36.0, 48.0, 10.0), (36.0, 54.0, 48.0, 10.0)),
+}
+SMALL = {
+    "body": (7.0, 16.0, 106.0, 72.0, 14.0),     # in by 1: the heavy stroke clipped at 6
+    "tail": ((60.0, 88.0), (34.0, 108.0), (38.0, 88.0)),
+    "stroke": 13.0,
+    "bars": ((32.0, 34.0, 56.0, 15.0), (32.0, 57.0, 56.0, 15.0)),
+}
 
 
-def _d(segments):
-    out = []
-    for seg in segments:
-        cmd, pts = seg[0], seg[1:]
-        out.append(cmd + " ".join(f"{x:g} {y:g}" for x, y in pts))
-    return " ".join(out)
+def balloon_path(cut=REGULAR):
+    """The outline as an SVG path: a rounded rectangle with the tail cut into its bottom."""
+    x, y, w, h, r = cut["body"]
+    (ax, ay), (tx, ty), (bx, by) = cut["tail"]
+    return (f"M{x + r:g} {y:g}H{x + w - r:g}A{r:g} {r:g} 0 0 1 {x + w:g} {y + r:g}"
+            f"V{y + h - r:g}A{r:g} {r:g} 0 0 1 {x + w - r:g} {y + h:g}H{ax:g}"
+            f"L{tx:g} {ty:g}L{bx:g} {by:g}H{x + r:g}A{r:g} {r:g} 0 0 1 {x:g} {y + h - r:g}"
+            f"V{y + r:g}A{r:g} {r:g} 0 0 1 {x + r:g} {y:g}Z")
 
 
-def _bezier(points, steps):
-    """de Casteljau, so a quadratic and a cubic go through the same code path."""
-    for i in range(1, steps + 1):
-        t = i / steps
-        cur = list(points)
-        while len(cur) > 1:
-            cur = [(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
-                   for a, b in zip(cur, cur[1:])]
-        yield cur[0]
+def extent(cut=REGULAR):
+    """The furthest the drawing reaches, stroke included, as (left, top, right, bottom)."""
+    x, y, w, h, _ = cut["body"]
+    half = cut["stroke"] / 2
+    tail_y = max(p[1] for p in cut["tail"])
+    tail_x = min(p[0] for p in cut["tail"])
+    return (min(x, tail_x) - half, y - half, x + w + half, max(y + h, tail_y) + half)
 
 
-def shield_points(steps=26):
-    """The shield outline as a polygon, for a rasteriser that has no path support."""
-    pts, here = [], (0.0, 0.0)
-    for seg in SHIELD_SEGMENTS:
-        cmd, args = seg[0], seg[1:]
-        if cmd == "M":
-            here = args[0]
-            pts.append(here)
-        elif cmd == "L":
-            here = args[0]
-            pts.append(here)
-        elif cmd in ("Q", "C"):
-            pts.extend(_bezier((here,) + args, steps))
-            here = args[-1]
-        elif cmd == "Z":
-            break
-    return pts
+def _svg(size, cut, line, fill, label=""):
+    """One balloon. No ids, masks or gradients, so any number of them can share a page."""
+    aria = f'role="img" aria-label="{label}"' if label else 'aria-hidden="true"'
+    bars = "".join(f'<rect x="{bx:g}" y="{by:g}" width="{bw:g}" height="{bh:g}" rx="2" '
+                   f'fill="{line}"/>' for bx, by, bw, bh in cut["bars"])
+    return (f'<svg class="mvmark" width="{size}" height="{size}" viewBox="0 0 120 120" '
+            f'xmlns="http://www.w3.org/2000/svg" {aria}>'
+            f'<path d="{balloon_path(cut)}" fill="{fill}" stroke="{line}" '
+            f'stroke-width="{cut["stroke"]:g}" stroke-linejoin="round"/>{bars}</svg>')
 
 
-SHIELD = _d(SHIELD_SEGMENTS)
+def mark(size=30, uid="a", fill="ink"):
+    """The balloon on its own.
 
-# The cross, as two rounded bars crossing at (24, 23) — a shade above the middle of the
-# box, because the shield's point drags its visual centre downwards.
-CROSS_V = (21.0, 14.0, 6.0, 18.0, 3.0)   # x, y, w, h, radius
-CROSS_H = (15.0, 20.0, 18.0, 6.0, 3.0)
-
-_CROSS_RECTS = (
-    '<rect x="{0}" y="{1}" width="{2}" height="{3}" rx="{4}" fill="black"/>'.format(*CROSS_V)
-    + '<rect x="{0}" y="{1}" width="{2}" height="{3}" rx="{4}" fill="black"/>'.format(*CROSS_H)
-)
-
-
-def _mask(uid):
-    """White shield, black cross: the cross becomes a hole in whatever the mask is over."""
-    return (f'<mask id="mvm{uid}" maskUnits="userSpaceOnUse" x="0" y="0" '
-            f'width="48" height="48">'
-            f'<rect width="48" height="48" fill="black"/>'
-            f'<path d="{SHIELD}" fill="white"/>{_CROSS_RECTS}</mask>')
-
-
-def _gradient(uid, a=ACCENT_BRIGHT, b=ACCENT_DEEP):
-    return (f'<linearGradient id="mvg{uid}" x1="0" y1="0" x2="1" y2="1">'
-            f'<stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/>'
-            f'</linearGradient>')
-
-
-def mark(size=30, uid="a", fill="gradient"):
-    """The shield on its own, transparent behind it.
-
-    fill="gradient" for a light background, "white" for a dark one, "mono" to take the
-    colour of the surrounding text (used in the footer, where the mark should recede).
+    fill="ink" (or the old name "gradient") for a light background: black line, white
+    inside. "white" for a dark surface: white line and bars, the surface showing through.
+    "mono" takes the colour of the surrounding text, for a mark that should recede.
+    uid is kept so old call sites still work; the drawing needs no ids any more.
     """
-    paint = {"gradient": f"url(#mvg{uid})", "white": "#FFFFFF",
-             "mono": "currentColor"}.get(fill, f"url(#mvg{uid})")
-    defs = _mask(uid) + (_gradient(uid) if fill == "gradient" else "")
-    return (f'<svg class="mvmark" width="{size}" height="{size}" viewBox="0 0 48 48" '
-            f'fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
-            f'<defs>{defs}</defs>'
-            f'<rect width="48" height="48" fill="{paint}" mask="url(#mvm{uid})"/></svg>')
+    del uid
+    cut = SMALL if size <= SMALL_AT else REGULAR
+    line, inside = {"white": (PAGE, "none"), "mono": ("currentColor", "none")}.get(
+        fill, (INK, PAGE))
+    return _svg(size, cut, line, inside)
 
 
 def tile(size=48, uid="t", radius=11.0):
-    """The app-icon lockup: a filled tile with the shield in white and the cross cut
-    through it, so the tile's own gradient shows through the hole."""
-    return (f'<svg width="{size}" height="{size}" viewBox="0 0 48 48" '
+    """The app-icon lockup: a black tile, the balloon in white with ink bars."""
+    del uid
+    x0, y0, x1, y1 = extent(REGULAR)
+    span = TILE_SPAN
+    vx, vy = (x0 + x1 - span) / 2, (y0 + y1 - span) / 2     # the balloon centred
+    bars = "".join(f'<rect x="{bx:g}" y="{by:g}" width="{bw:g}" height="{bh:g}" rx="2" '
+                   f'fill="{INK}"/>' for bx, by, bw, bh in REGULAR["bars"])
+    return (f'<svg width="{size}" height="{size}" viewBox="{vx:g} {vy:g} {span:g} {span:g}" '
             f'xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
-            f'<defs>{_gradient(uid)}{_mask(uid)}</defs>'
-            f'<rect width="48" height="48" rx="{radius}" fill="url(#mvg{uid})"/>'
-            f'<rect width="48" height="48" fill="#FFFFFF" mask="url(#mvm{uid})"/></svg>')
+            f'<rect x="{vx:g}" y="{vy:g}" width="{span:g}" height="{span:g}" '
+            f'rx="{radius * span / 48:g}" fill="{INK}"/>'
+            f'<path d="{balloon_path(REGULAR)}" fill="{PAGE}"/>{bars}</svg>')
+
+
+def shout(size=64):
+    """The "no record" state: the same balloon shouting, its bars no longer agreeing. It
+    belongs on a bill line nothing backs, never in place of the logo."""
+    import math
+    spikes, pts = 13, []
+    for i in range(spikes * 2):
+        r = 56 if i % 2 == 0 else 42 + 3 * math.sin(i * 1.7)
+        a = math.pi * i / spikes - math.pi / 2
+        pts.append(f"{60 + r * math.cos(a):.1f},{60 + r * math.sin(a) * .86:.1f}")
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 120 120" '
+            f'xmlns="http://www.w3.org/2000/svg" role="img" aria-label="No record">'
+            f'<polygon points="{" ".join(pts)}" fill="{PAGE}" stroke="{INK}" stroke-width="6" '
+            f'stroke-linejoin="round"/>'
+            f'<rect x="36" y="45" width="48" height="10" rx="2" fill="{INK}"/>'
+            f'<rect x="36" y="62" width="34" height="10" rx="2" fill="{INK}" '
+            f'transform="rotate(-14 53 67)"/></svg>')
 
 
 def data_uri(svg):
@@ -139,12 +128,12 @@ def css_url(svg):
     return f'url("{data_uri(svg)}")'
 
 
-def wordmark(size=19, uid="w", ink=INK, accent=ACCENT):
-    """Mark plus name. The name is live text, not an outline: it picks up the font of the
-    page, stays selectable, and is read aloud by a screen reader."""
-    # The size goes on the name itself. It was a custom property on the wrapper, which
-    # Streamlit's markdown renderer drops from inline styles, so every lockup was 19px.
+def wordmark(size=19, uid="w", ink=INK, accent=None, fill="ink"):
+    """Mark plus name. The name is live text, not an outline: it picks up the page's font,
+    stays selectable, and is read aloud by a screen reader. accent is accepted and ignored:
+    the old two-colour name is now one ink."""
+    del accent
     return (f'<span class="mvlockup">'
-            f'{mark(size=round(size * 1.75), uid=uid)}'
-            f'<span class="mvname" style="color:{ink};font-size:{size}px">Med'
-            f'<span style="color:{accent}">Vault</span></span></span>')
+            f'{mark(size=round(size * 1.75), uid=uid, fill=fill)}'
+            f'<span class="mvname" style="color:{ink};font-size:{size}px">Tallyguard</span>'
+            f'</span>')

@@ -329,7 +329,10 @@ def render_against_records(checked, summary):
                     _backed_by(r)]))
                 + "</div>" for r in rows)
 
-            st.markdown(f"<div class='hit {tone} ag-in {agentsui.arrive(i)}'>"
+            # A line nothing backs gets the brand's shout balloon; a backed one, the calm one.
+            voice = (" shout" if verdict in crosscheck.UNSUPPORTED
+                     else " calm" if verdict == "MATCHED" else "")
+            st.markdown(f"<div class='hit {tone}{voice} ag-in {agentsui.arrive(i)}'>"
                         f"<div class='h'>{head}</div>"
                         f"<div class='b'>{why}</div>{body}</div>",
                         unsafe_allow_html=True)
