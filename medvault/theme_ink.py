@@ -12,14 +12,18 @@ Type, all from Google Fonts:
   Atkinson ... Mono      figures: dollar amounts, doses, dates, counts
   Dela Gothic One        the wordmark only, so the name looks the same as on the website
 
-Colour: ink #111111 for text, the logo and the main action; greys for everything that
-supports it; white cards on a light grey page. Status colours are kept and are the only
-colour on screen: red for an allergy, a missing record and 911, amber for "check this",
-green for a dose taken or a line that matches. They are signals, not decoration.
+Colour: ink #111111 for text and the logo; care teal #0E7490 for the main action, the
+chosen tab, links and section labels; deep teal #0B4A5A for the two cards a family shows
+or checks first (the emergency card and the day's medicines); white cards on a cool grey
+page. Every pairing passes WCAG AA. Status colours stay separate signals: red for an
+allergy, a missing record and 911, amber for "check this", green for a dose taken or a
+line that matches.
 """
 
 INK = "#111111"
 GRAPHITE = "#4A4A4A"
+TEAL = "#0E7490"        # care teal: actions, the chosen tab, labels (5.4:1 on white)
+DEEP_TEAL = "#0B4A5A"   # the emergency card and the medicines day card (9.8:1 with white)
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Dela+Gothic+One"
          "&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700"
@@ -31,19 +35,19 @@ CSS = """
 
 :root{
   --ink:#111111; --soft:#4A4A4A; --faint:#5E5E5E;
-  --line:#E3E3E3; --line-soft:#F0F0F0;
-  --bg:#F6F6F6; --card:#FFFFFF;
-  --accent:#111111; --accent-bright:#3A3A3A; --accent-strong:#111111; --accent-deep:#111111;
-  --focus:#111111; --accent-soft:#EFEFEF;
+  --line:#E2E8EC; --line-soft:#EEF3F5;
+  --bg:#F4F7F9; --card:#FFFFFF;
+  --accent:#0E7490; --accent-bright:#0891B2; --accent-strong:#155E75; --accent-deep:#0B4A5A;
+  --focus:#0E7490; --accent-soft:#E6F4F7; --accent-line:#B9E3EC;
   --sans:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',ui-sans-serif,system-ui,-apple-system,
     'Segoe UI',Roboto,sans-serif;
   --logo:'Dela Gothic One','Atkinson Hyperlegible Next',sans-serif;
   --mono:'Atkinson Hyperlegible Mono',ui-monospace,Menlo,monospace;
-  --sh-sm:0 1px 2px rgba(17,17,17,.05);
-  --sh-md:0 2px 4px rgba(17,17,17,.04),0 8px 24px rgba(17,17,17,.06);
-  --sh-lg:0 18px 44px rgba(17,17,17,.12);
+  --sh-sm:0 1px 2px rgba(11,74,90,.06);
+  --sh-md:0 2px 4px rgba(11,74,90,.04),0 8px 24px rgba(11,74,90,.08);
+  --sh-lg:0 18px 44px rgba(11,74,90,.18);
   --r:12px; --r-lg:16px; --r-xl:20px;
-  --iris-canvas:#111111; --iris-shadow:#111111; --iris-glow:#3A3A3A;
+  --iris-canvas:#0B4A5A; --iris-shadow:#0B4A5A; --iris-glow:#0E7490;
   --lilac:#E3E3E3; --cyan:#FFFFFF; --mint:#FFFFFF; --teal:#FFFFFF; --ash:#E3E3E3;
   --lilac-line:#D4D4D4;
 }
@@ -70,30 +74,30 @@ h1,h2,h3,.panelhead,.idcard .who,.mv-hero-t,.hero h1{
 .mv-stats b{font-weight:700}
 
 /* section headings: a small grey label, not a heading that competes with the content */
-.sect{width:fit-content;background:none;color:var(--faint)!important;padding:0;
+.sect{width:fit-content;background:none;color:var(--accent)!important;padding:0;
   font-family:var(--mono)!important;font-weight:600;letter-spacing:.08em;font-size:11.5px;
   text-transform:uppercase}
 .sect::before{display:none}
 
 /* ---- the signed-out page ---------------------------------------------------- */
 .navbar .mvname{color:var(--ink)!important;font-size:22px!important}
-.navbar .links .cta{background:var(--ink);color:#FFFFFF;border-radius:10px;box-shadow:var(--sh-sm);
+.navbar .links .cta{background:var(--accent);color:#FFFFFF;border-radius:10px;box-shadow:var(--sh-sm);
   padding:.55rem 1.1rem}
-.navbar .links .cta:hover{background:#2A2A2A}
+.navbar .links .cta:hover{background:var(--accent-strong)}
 .navbar .links .free{color:var(--soft);background:#F3F3F3;border:1px solid var(--line);
   border-radius:999px;font-family:var(--mono)}
 .eyebrow{color:var(--soft);background:#F3F3F3;border:1px solid var(--line);border-radius:999px;
   box-shadow:none;font-family:var(--mono);letter-spacing:.06em}
-.eyebrow i{background:var(--ink);box-shadow:none}
+.eyebrow i{background:var(--accent);box-shadow:none}
 .hero h1{color:var(--ink);line-height:1.08;letter-spacing:-.03em!important}
 .hero h1 em{font-style:normal;background:none!important;-webkit-background-clip:border-box!important;
-  background-clip:border-box!important;color:#6A6A6A;-webkit-text-fill-color:#6A6A6A}
+  background-clip:border-box!important;color:var(--accent);-webkit-text-fill-color:var(--accent)}
 .hero p.lead{color:var(--soft)}
 .ticks span{color:var(--ink);background:#FFFFFF;border:1px solid var(--line);
   border-radius:999px;box-shadow:var(--sh-sm);font-weight:600}
 .ticks svg{display:none}
 .ticks{margin-bottom:1.1rem}
-.ticks span::before{content:"=";font-family:var(--mono);font-weight:700;margin-right:.15rem}
+.ticks span::before{content:"=";font-family:var(--mono);font-weight:700;margin-right:.15rem;color:var(--accent)}
 
 /* the sign-in panel and the feature cards: white cards with a soft lift */
 div[data-testid="stVerticalBlockBorderWrapper"]:has(> div >
@@ -105,9 +109,9 @@ div[data-testid="stVerticalBlock"]:not([data-testid="stVerticalBlockBorderWrappe
   box-shadow:var(--sh-md)!important;background:#FFFFFF}
 .feature,.step,.ag-card{border:1px solid var(--line)!important;border-radius:14px;
   box-shadow:var(--sh-sm);background:#FFFFFF}
-.feature .ic,.ag-card .ag-g{border-radius:10px;background:#F1F1F1!important;color:var(--ink)!important}
-.feature .ic svg,.ag-card .ag-g svg{color:var(--ink);stroke:var(--ink)}
-.step .n{background:var(--ink);color:#FFFFFF;border-radius:999px;font-family:var(--mono)}
+.feature .ic,.ag-card .ag-g{border-radius:10px;background:var(--accent-soft)!important;color:var(--accent)!important}
+.feature .ic svg,.ag-card .ag-g svg{color:var(--accent);stroke:var(--accent)}
+.step .n{background:var(--accent);color:#FFFFFF;border-radius:999px;font-family:var(--mono)}
 .stApp:not(:has([role="tablist"])) [data-testid="stCaptionContainer"],
 .stApp:not(:has([role="tablist"])) [data-testid="stCaptionContainer"] *{color:var(--faint)!important}
 .ag-badge{background:#FFFFFF;border:1px solid var(--line)!important;color:var(--ink)}
@@ -118,14 +122,15 @@ div[data-testid="stVerticalBlock"]:not([data-testid="stVerticalBlockBorderWrappe
 /* ---- inside the app ---------------------------------------------------------- */
 .whoami{border:1px solid var(--line)!important;border-radius:14px;box-shadow:var(--sh-sm);
   background:#FFFFFF}
-.whoami .av{background:var(--ink);border-radius:50%;font-family:var(--mono)}
-.whoami .out{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.whoami .count,.appbar .count{background:#F1F1F1;color:var(--ink);border:1px solid var(--line)}
+.whoami .av{background:var(--accent);border-radius:50%;font-family:var(--mono)}
+.whoami .out{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.whoami .count,.appbar .count{background:var(--accent-soft);color:var(--accent-deep);border:1px solid var(--accent-line)}
 
-/* the emergency card stays black: it is the one screen shown to a stranger at the ER desk */
-.idcard{background:#111111;color:#FFFFFF;border-radius:18px;box-shadow:var(--sh-lg)}
+/* the emergency card is deep teal: the one screen shown to a stranger at the ER desk */
+.idcard{background:linear-gradient(135deg,#0E5A6E 0%,#0B4A5A 60%,#093C49 100%);color:#FFFFFF;
+  border-radius:18px;box-shadow:var(--sh-lg)}
 .idcard::after{display:none}
-.idcard .brandline{color:#BDBDBD;opacity:1;font-family:var(--mono);letter-spacing:.08em}
+.idcard .brandline{color:#B9E3EC;opacity:1;font-family:var(--mono);letter-spacing:.08em}
 .idcard .cell{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);
   border-radius:10px}
 
@@ -137,7 +142,7 @@ div[data-testid="stVerticalBlock"]:not([data-testid="stVerticalBlockBorderWrappe
 :is([class*="st-key-mv-dose"],[class*="st-key-mv-med"],[class*="st-key-mv-rec"]):hover{
   box-shadow:var(--sh-md)}
 [class*="st-key-mv-dose"]{border-left-width:4px!important}
-[class*="st-key-mv-dose"]:has(.mv-dose.due){border-left-color:var(--ink)!important}
+[class*="st-key-mv-dose"]:has(.mv-dose.due){border-left-color:var(--accent)!important}
 [class*="st-key-mv-dose"]:has(.mv-dose.skipped){border-left-color:#BDBDBD!important;
   border-style:dashed!important;box-shadow:none!important}
 .rec,.med,.mv-stats>div,.mv-tile,.mv-note,.mv-find,.bubble.a{
@@ -156,38 +161,40 @@ div[data-testid="stFileUploader"] section{border:1.5px dashed #CFCFCF!important;
 [data-testid="stExpander"] details{border:1px solid var(--line)!important;border-radius:12px!important;
   background:#FFFFFF}
 [data-testid="stExpanderDetails"]{border-color:var(--line)!important}
-.bubble.q{background:var(--ink)!important;color:#FFFFFF!important;border-color:var(--ink)!important}
+.bubble.q{background:var(--accent)!important;color:#FFFFFF!important;border-color:var(--accent)!important}
 .bubble.q *{color:#FFFFFF!important}
-.mv-chat-h .av{background:var(--ink)!important;border-radius:50%}
+.mv-chat-h .av{background:var(--accent)!important;border-radius:50%}
 .ag-relay,.ag-relay.busy{border-color:var(--line)!important;border-radius:10px}
-.ag-bar{background:#E8E8E8}
+.ag-bar{background:var(--accent-soft)}
 
 /* icons sit in light grey squares; the kind of record is said in words beside it */
-.mv-ic,.mv-rec .mv-ic[class*="k-"]{background:#F1F1F1!important;color:var(--ink)!important;
+.mv-ic,.mv-rec .mv-ic[class*="k-"]{background:var(--accent-soft)!important;color:var(--accent)!important;
   border:0;border-radius:10px!important}
 .mv-hist:is(.stopped,.ended,.mentioned) .mv-ic{color:#8A8A8A!important}
 .mv-dose.taken .mv-ic{background:var(--ok-soft)!important;color:var(--ok)!important}
 .mv-find.bad .mv-ic{background:var(--danger-soft)!important;color:var(--danger)!important}
 .mv-find.warn .mv-ic{background:var(--warn-soft)!important;color:var(--warn)!important}
 .mv-find.ok .mv-ic{background:var(--ok-soft)!important;color:var(--ok)!important}
-.mv-panel-h .mv-i,.mv-slot .mv-i{color:var(--ink)}
+.mv-panel-h .mv-i,.mv-slot .mv-i{color:var(--accent)}
 .mv-tl{border-left-color:var(--line)!important}
-.mv-tl li::before{background:var(--ink)!important;box-shadow:0 0 0 3px #FFFFFF!important}
-.mv-tl li:is(.mentioned,.continued)::before{background:#FFFFFF!important;border:1.5px solid var(--ink)}
-.mv-hist summary,.mv-tile .s b.down{color:var(--ink)!important}
-.mv-spark polyline{stroke:var(--ink)!important}
-.mv-spark circle{fill:var(--ink)!important}
-.mv-chip{border-radius:999px;background:#F1F1F1;border:1px solid var(--line)}
+.mv-tl li::before{background:var(--accent)!important;box-shadow:0 0 0 3px #FFFFFF!important}
+.mv-tl li:is(.mentioned,.continued)::before{background:#FFFFFF!important;border:1.5px solid var(--accent)}
+.mv-hist summary,.mv-tile .s b.down{color:var(--accent-strong)!important}
+.mv-spark polyline{stroke:var(--accent)!important}
+.mv-spark circle{fill:var(--accent)!important}
+.mv-chip{border-radius:999px;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent-deep)}
 .mv-chip.mute{background:#FFFFFF;color:var(--soft)}
 .mv-find .b.askon a,.st-key-mv-examples button{background:#FFFFFF!important;
   border:1px solid var(--line)!important;color:var(--ink)!important}
-.mv-find .b.askon a:hover,.st-key-mv-examples button:hover{background:#F3F3F3!important}
+.mv-find .b.askon a:hover,.st-key-mv-examples button:hover{background:var(--accent-soft)!important;
+  border-color:var(--accent-line)!important}
 
-/* the medicines day card: black, like the emergency card */
-.mv-hero{background:#111111!important;box-shadow:var(--sh-lg)!important;border-radius:18px}
-.mv-eyebrow{color:#BDBDBD!important;font-family:var(--mono);letter-spacing:.08em}
-.mv-hero-l{color:#D4D4D4!important}
-.mv-ring-l{fill:#D4D4D4!important}
+/* the medicines day card: deep teal, like the emergency card */
+.mv-hero{background:linear-gradient(135deg,#0E5A6E 0%,#0B4A5A 60%,#093C49 100%)!important;
+  box-shadow:var(--sh-lg)!important;border-radius:18px}
+.mv-eyebrow{color:#B9E3EC!important;font-family:var(--mono);letter-spacing:.08em}
+.mv-hero-l{color:#D7EEF3!important}
+.mv-ring-l{fill:#D7EEF3!important}
 .mv-hero .mv-chip{background:rgba(255,255,255,.08);color:#FFFFFF;border-color:rgba(255,255,255,.2)}
 
 /* ---- buttons and fields -------------------------------------------------------- */
@@ -196,25 +203,27 @@ button[kind="secondaryFormSubmit"]{border-radius:10px!important;font-weight:600!
   border:1px solid #D4D4D4!important;color:var(--ink)!important;background:#FFFFFF!important;
   box-shadow:var(--sh-sm)!important}
 :is(.stButton,.stDownloadButton)>button:hover,button[kind="secondaryFormSubmit"]:hover{
-  background:#F5F5F5!important;border-color:#BDBDBD!important}
+  background:var(--accent-soft)!important;border-color:var(--accent-line)!important}
 :is(.stButton,.stDownloadButton)>button[kind="primary"],button[kind="primaryFormSubmit"]{
-  background:var(--ink)!important;color:#FFFFFF!important;border-color:var(--ink)!important}
+  background:var(--accent)!important;color:#FFFFFF!important;border-color:var(--accent)!important}
 :is(.stButton,.stDownloadButton)>button[kind="primary"] *,button[kind="primaryFormSubmit"] *{
   color:#FFFFFF!important}
 :is(.stButton,.stDownloadButton)>button[kind="primary"]:hover,button[kind="primaryFormSubmit"]:hover{
-  background:#2A2A2A!important}
+  background:var(--accent-strong)!important;border-color:var(--accent-strong)!important}
 div[data-baseweb="input"],div[data-baseweb="select"]>div,div[data-baseweb="textarea"],
 [data-testid="stTextInputRootElement"],[data-testid="stTextAreaRootElement"]{
   border-radius:10px!important;border:1px solid #CFCFCF!important;background:#FFFFFF}
-:focus-visible{outline:2px solid #111111!important;outline-offset:2px}
+:focus-visible{outline:2px solid var(--focus)!important;outline-offset:2px}
 div[data-testid="stAlert"]{border-radius:12px;border-width:1px}
-/* an info note is ink on white; warnings and errors keep their colour, they are signals */
+/* an info note is ink on white with a teal edge; warnings and errors keep their colour */
 [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]){background:#FFFFFF!important;
-  border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:12px}
+  border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px}
 [data-testid="stAlertContentInfo"],[data-testid="stAlertContentInfo"] *{color:var(--ink)!important}
 
-/* ---- navigation: ui.CSS's white rail and bar, chosen tab in ink ---------------- */
-[role="tablist"] [role="tab"][aria-selected="true"] p{color:var(--ink)!important;font-weight:700!important}
+/* ---- navigation: ui.CSS's white rail and bar, chosen tab in teal --------------- */
+[role="tablist"] [role="tab"][aria-selected="true"] p{color:var(--accent-strong)!important;font-weight:700!important}
+[role="tablist"] [role="tab"][aria-selected="true"]{background:var(--accent-soft)!important}
+[role="tablist"] [role="tab"][aria-selected="true"] [data-testid="stIconMaterial"]{color:var(--accent)!important}
 @media (min-width: 900px){
   [role="tablist"]::before{background:var(--ink)!important}
   [role="tablist"]::after{font-family:var(--logo)!important;font-weight:400!important;
