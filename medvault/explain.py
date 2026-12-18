@@ -17,6 +17,13 @@ import re
 from checker import load_reference  # noqa: F401  (kept for callers that want the table)
 
 
+
+def _line_count(n: int, bare: bool = False) -> str:
+    """'1 line has' / '3 lines have'; bare drops the number, for '1 of 6 lines has'."""
+    if bare:
+        return "lines has" if n == 1 else "lines have"
+    return f"{n} {'line has' if n == 1 else 'lines have'}"
+
 def _m(v):
     return f"${v:,.2f}" if isinstance(v, (int, float)) else "—"
 
@@ -123,7 +130,7 @@ def _why_flagged(q, state):
         if face:
             out += ["On the bill's own face:"] + [f"- {f['title']}" for f in face]
         if gaps:
-            out += ["", f"{len(gaps)} line(s) have nothing in your records behind them."]
+            out += ["", f"{_line_count(len(gaps))} nothing in your records behind them."]
         if not face and not gaps:
             out.append("Nothing on the bill's own face was wrong, and every line has "
                        "something in your records behind it.")
@@ -199,11 +206,11 @@ def _records(q, state):
     if not checked:
         return "**No bill has been checked against your records yet.**"
     unsupported = [c for c in checked if c["verdict"] in ("NO_RECORD", "DATE_NO_MATCH")]
-    out = [f"**{len(unsupported)} of {len(checked)} line(s) have nothing in your vault "
-           f"behind them.**", ""]
+    out = [f"**{len(unsupported)} of {len(checked)} {_line_count(len(unsupported), bare=True)} nothing in the "
+           f"family file behind them.**", ""]
     for c in unsupported:
         out.append(f"- {_m(c.get('charged'))} — {c['ask']}")
-    out += ["", "Your vault holds what you have uploaded, which is rarely everything. A "
+    out += ["", "The family file holds what you have uploaded, which is rarely everything. A "
             "line with no matching record is **a question to ask, not proof that the "
             "service never happened.**"]
     return "\n".join(out)

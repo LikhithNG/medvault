@@ -29,7 +29,7 @@ def screen_signin():
         # find reliably; the marker inside it is what the :has() selector keys on.
         with st.container(border=True):
             st.markdown("<div class='panelmark'></div>"
-                        "<div class='panelhead' id='open-your-vault'>Open your vault</div>"
+                        "<div class='panelhead' id='open-your-vault'>Open your family file</div>"
                         "<div class='panelsub'>Patients and clinicians both sign in "
                         "here. A clinician is checked against the national provider "
                         f"registry when the account is made.</div>"

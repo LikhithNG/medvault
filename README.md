@@ -15,9 +15,11 @@
 ---
 <!-- themed-header:end -->
 
-# MedVault
+# Tallyguard
 
-Every piece of your medical paperwork, on the phone in your pocket.
+Your family’s medical file. Every bill checked against it.
+
+> Tallyguard is the brand. MedVault was the prototype’s working name, and the app’s web address and this repository still carry it.
 
 **Live:** [medvault-wpcblvckvi6rzg9sk345eq.streamlit.app](https://medvault-wpcblvckvi6rzg9sk345eq.streamlit.app/)
 · **Diagrams:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · Built for INFO 7375 (Branding

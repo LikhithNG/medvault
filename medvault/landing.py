@@ -65,13 +65,13 @@ def hero():
 
 
 FEATURES = [
-    (VAULT_IC, "One vault for all of it",
+    (VAULT_IC, "One family file for all of it",
      "Prescriptions, lab reports, scans, discharge summaries and insurance details, filed "
      "by date and searchable. The emergency card puts blood type, allergies and next of "
      "kin on one screen you can hold up at a desk."),
     (BILL_IC, "Every line of the bill, checked",
      "Each charge is compared against the hospital's own published price file, the national "
-     "Medicare allowance, and the records already in your vault. Arithmetic, duplicates and "
+     "Medicare allowance, and the records already in the family file. Arithmetic, duplicates and "
      "unspecified codes are checked on the bill's own face."),
     (BADGE_IC, "Confirmed by the clinician who issued it",
      "A doctor signs in through the CMS national provider registry and confirms the records "

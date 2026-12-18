@@ -168,7 +168,7 @@ def follow_ups(con, owner_id, today=None):
                 "body": (f"Your {r.get('kind') or 'record'} “{r.get('title')}”"
                          + (f" from {r['provider']}" if r.get("provider") else "")
                          + f" says “{match.group(0).strip()}” — around {due:%-d %B %Y}. "
-                         "There is nothing in your vault dated after that, which may "
+                         "There is nothing in the family file dated after that, which may "
                          "only mean the paperwork is not here. Worth checking whether "
                          "it happened."),
                 "source": r.get("title"),
@@ -205,7 +205,7 @@ def message(patient, items, today=None):
     name = patient.get("display_name") or "your patient"
     lines = [f"Tallyguard update for {name} · {today:%-d %B %Y}", "",
              "These are things my own records say are outstanding. They come from the "
-             "documents I have filed, not from a symptom check, and the vault holds only "
+             "documents I have filed, not from a symptom check, and the file holds only "
              "what I have uploaded.", ""]
     if not items:
         lines.append("Nothing outstanding in my records.")

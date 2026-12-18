@@ -44,9 +44,9 @@ WEAK = {
 VERDICTS = {
     "MATCHED":       ("Matches a record you filed", "ok"),
     "DATE_NO_MATCH": ("You have records that day, but none mention this", "warn"),
-    "NO_RECORD":     ("Nothing in your vault from this date", "bad"),
+    "NO_RECORD":     ("Nothing in the family file from this date", "bad"),
     "UNDATED":       ("This line has no date to check against", "warn"),
-    "VAULT_THIN":    ("Your vault has nothing from around this time", "warn"),
+    "VAULT_THIN":    ("The family file has nothing from around this time", "warn"),
 }
 
 # The verdicts that mean nothing you filed backs the line.
@@ -155,7 +155,7 @@ def check_bill(lines, records):
         "unsupported": len(unsupported),
         "amount_unsupported": at_stake,
         # Said once, here, so every surface that renders this carries the same caveat.
-        "caveat": ("Your vault holds what you have uploaded, which is rarely everything. "
+        "caveat": ("The family file holds what you have uploaded, which is rarely everything. "
                    "A line with no matching record is a question to ask, not proof that "
                    "the service never happened."),
     }

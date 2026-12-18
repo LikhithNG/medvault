@@ -284,8 +284,9 @@ def render_against_records(checked, summary):
             "</div></div>", unsafe_allow_html=True)
     else:
         worth_showing = [r for r in checked if r["verdict"] != "UNDATED"]
-        st.markdown(ui.section(f"{summary['unsupported']} of {summary['lines']} lines "
-                               "have nothing behind them"), unsafe_allow_html=True)
+        st.markdown(ui.section(f"{summary['unsupported']} of {summary['lines']} "
+                               f"lines {'has' if summary['unsupported'] == 1 else 'have'} "
+                               "nothing behind them"), unsafe_allow_html=True)
         if undated:
             st.caption(f"{len(undated)} line(s) carry no date and could not be checked "
                        f"either.")
@@ -304,7 +305,7 @@ def render_against_records(checked, summary):
                 found = rows[0]["matches"]
                 held = ", ".join(f"“{ui.safe(m['title'])}”" for m in found[:3]) + (
                     f" and {len(found) - 3} more" if len(found) > 3 else "")
-                why = (f"You have {len(found)} record(s) from that day "
+                why = (f"You have {len(found)} record{'' if len(found) == 1 else 's'} from that day "
                        f"({held}) and none of them covers the charge"
                        f"{'s' if len(rows) > 1 else ''} below.")
             elif verdict == "NO_RECORD":

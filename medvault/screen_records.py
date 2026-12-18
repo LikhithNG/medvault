@@ -418,7 +418,7 @@ def _confirm_delete(con, r):
         deleted = db.delete_record(con, r["id"], owner_id=me().get("id"))
         st.session_state.pop("confirm_delete", None)
         ui.flash(f"Deleted “{r['title']}”." if deleted
-                 else "That record could not be deleted - it is not in your vault.")
+                 else "That record could not be deleted - it is not in your family file.")
         st.rerun()
     if no.button("Keep it", key=f"dln{r['id']}", use_container_width=True):
         st.session_state.pop("confirm_delete", None)

@@ -132,7 +132,7 @@ def test_screens_survive_a_card_already_holding_a_bad_value():
         at = _app(alice)
         assert not at.exception, [e.value for e in at.exception]
         assert "Restore it" in [b.label for b in at.button] or any(
-            "Put a vault file back" in (u.label or "") for u in at.get("file_uploader"))
+            "Put a saved file back" in (u.label or "") for u in at.get("file_uploader"))
 
 
 if __name__ == "__main__":

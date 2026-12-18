@@ -103,10 +103,10 @@ def _shown(at, text):
 def test_a_checked_bill_survives_the_question_asked_underneath_it():
     with offline_vault() as (_, alice, _):
         at = _check(_app(alice))
-        assert _shown(at, "lines have nothing behind them")
+        assert _shown(at, "nothing behind them")
         at.text_input(key="ask_q").set_value("what do I do next?").run()
         assert not at.exception, [e.value for e in at.exception]
-        assert _shown(at, "lines have nothing behind them"), "the question wiped the bill"
+        assert _shown(at, "nothing behind them"), "the question wiped the bill"
 
 
 def test_each_matched_line_names_its_own_record():
@@ -138,7 +138,7 @@ def test_a_day_with_more_records_than_named_says_how_many_more():
                           owner_id=alice["id"])
         at = _check(_app(alice), "2026-03-14  72148  MRI LUMBAR WITHOUT  1  9,374.04")
         card = next(m.value for m in at.markdown if "none mention this" in m.value)
-        assert "5 record(s)" in card and "and 2 more" in card, card
+        assert "5 records" in card and "and 2 more" in card, card
 
 
 def test_filing_the_missing_record_retires_the_old_finding():
@@ -149,7 +149,7 @@ def test_filing_the_missing_record_retires_the_old_finding():
         db.add_record(con, kind="imaging", title="CT head", summary="CT head without contrast",
                       service_date="2026-03-14", owner_id=alice["id"])
         at.run()
-        assert not _shown(at, "lines have nothing behind them"), \
+        assert not _shown(at, "nothing behind them"), \
             "a finding about the old records was redrawn after a new one was filed"
         assert _shown(at, "Three agents take it from here")
 

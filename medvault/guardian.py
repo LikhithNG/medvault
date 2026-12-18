@@ -136,7 +136,7 @@ def message(rep):
     d, now = rep["doses"], rep["now"]
     lines = [f"Weekly update for {who} · {d['since']:%-d %b} to {d['until']:%-d %b %Y}", ""]
     if g:
-        lines += [f"Hi {g['name'].split()[0]}, this is what my medical vault says about this week. "
+        lines += [f"Hi {g['name'].split()[0]}, this is what my medical file says about this week. "
                   "It comes from what I have marked and filed, not from a doctor.", ""]
     lines += ["MEDICINES", headline(rep)]
     for name, c in sorted(rep["doses"]["per_med"].items()):
@@ -151,6 +151,6 @@ def message(rep):
     lines += ["", "FILED THIS WEEK"]
     lines += [f"  · {r.get('service_date') or ''} {r['title']}" + (f" ({r['provider']})" if r.get("provider") else "")
               for r in rep["records"]] or ["  Nothing new."]
-    lines += ["", f"Sent from my Tallyguard vault on {now:%-d %B %Y at %H:%M}. "
+    lines += ["", f"Sent from my Tallyguard file on {now:%-d %B %Y at %H:%M}. "
               "In an emergency, call 911 first."]
     return "\n".join(lines) + "\n"

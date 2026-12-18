@@ -27,7 +27,7 @@ def profile_editor(p, expanded):
     con = vault()
     with st.expander("Set up your card" if expanded else "Edit this card", expanded=expanded):
         st.markdown(ui.hint("What someone sees if they pick up your phone in an emergency.",
-                            "It is stored in your vault. You, and the clinicians you add to "
+                            "It is stored in your family file. You, and the clinicians you add to "
                             "your care team, are the only people who can see it."),
                     unsafe_allow_html=True)
 
@@ -257,7 +257,7 @@ def vault_transfer(account):
     # behind it the records do outlive a restart, and saying otherwise would be a caveat
     # that is no longer true - which costs as much trust as a missing one.
     if hosted() and not store.configured():
-        st.warning("**Storage on this server is temporary.** Download your vault before "
+        st.warning("**Storage on this server is temporary.** Download your family file before "
                    "you leave, and put it back below next time.")
         st.markdown(ui.hint("", "The server restarts when it is idle and its disk goes "
                                 "with it. Setting <code>TURSO_DATABASE_URL</code> and "
@@ -269,16 +269,16 @@ def vault_transfer(account):
              if store.configured() else "")
     st.markdown(ui.hint("Download everything except the original scans as one file, and "
                         "put it back here or on another device.",
-                        saved + "It is JSON, small enough to email yourself. A vault you "
+                        saved + "It is JSON, small enough to email yourself. A file you "
                         "cannot leave with is a trap, so this goes both ways."),
                 unsafe_allow_html=True)
 
-    st.download_button("Download my vault",
+    st.download_button("Download my family file",
                        data=db.export_vault(con, my_id()),
                        file_name=f"medvault-{time.strftime('%Y-%m-%d')}.json",
                        mime="application/json", use_container_width=True)
 
-    back = st.file_uploader("Put a vault file back", type=["json"], key="vault_in")
+    back = st.file_uploader("Put a saved file back", type=["json"], key="vault_in")
     st.markdown(ui.hint("Restored records are labelled as filed by you.",
                         "A confirmation from a clinician on another server does not travel "
                         "with the file - the account that gave it does not exist here."),
